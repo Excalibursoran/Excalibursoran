@@ -36,7 +36,7 @@ Flagship repository: **[`Excalibursoran/thermofluid-forced-to`](https://github.c
 Reproduced board-level FCBGA warpage from Shih et al. (2023) using ANSYS APDL / Workbench and COMSOL Multiphysics:
 
 - **Cross-solver verification**: COMSOL matches APDL to **5 significant figures**; APDL vs. Workbench differs by -0.07%.
-- **Calibration & sensitivity**: Calibrated effective stress-free temperature to $T_{\text{eff}} = 81.0\,^\circ\text{C}$ matching the $122\,\mu\text{m}$ shadow-moiré measurement (vs. $286.9\,\mu\text{m}$ at nominal $150\,^\circ\text{C}$), with parametric sensitivity across substrate CTE ($\pm 10\% \Rightarrow 75.8\text{–}87.5\,^\circ\text{C}$).
+- **Calibration & sensitivity**: Calibrated effective stress-free temperature to $T_{\text{eff}} = 81.0\,^\circ\text{C}$ matching the $122\,\mu\text{m}$ shadow-moiré measurement (vs. $286.9\,\mu\text{m}$ at nominal $150\,^\circ\text{C}$), with parametric sensitivity across substrate CTE (±10% $\Rightarrow 75.8\text{–}87.5\,^\circ\text{C}$).
 
 | Uncalibrated vs. Calibrated Warpage | $T_{\text{eff}}$ Calibration & Sensitivity |
 | :---: | :---: |
