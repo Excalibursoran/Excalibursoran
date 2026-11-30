@@ -1,7 +1,6 @@
-# 肜誉 (Yu Rong) · 热流体仿真 / 微电子封装热–力 FEA / AI 辅助仿真作品集
+# Yu Rong · 热流体仿真 / 微电子封装热–力 FEA / AI 辅助仿真作品集
 
-> 悉尼大学机械工程（计算力学方向）硕士（2026.12 毕业）｜2 年中芯国际（SMIC）半导体刻蚀设备工程经验
-> 期望方向：**微电子封装热–力仿真工程师 · 热流体 CFD 仿真工程师 · AI 辅助仿真 / 仿真算法工程师**｜目标城市：**深圳 / 广州（珠三角）**
+>Master of Mechanical Engineering, The University of Sydney｜2 年中芯国际（SMIC）半导体刻蚀设备工程经验
 > [English Version](README.en.md) · [开源主仓库 `thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)
 
 ---
