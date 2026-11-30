@@ -25,9 +25,9 @@ Flagship repository: **[`Excalibursoran/thermofluid-forced-to`](https://github.c
 - **Physics–ML Hybrid Surrogates** ([`ml/`](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md), [`src/r3/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/r3)): In-process MATLAB–PyTorch inference bridge, conditional U-Net in-loop surrogate, NS InitCNN, and cross-condition layout prediction (R3 across 95 conditions: 64 train / 16 test / 15 slice) cutting median solves from **$223$** (cold start) to **$52.5$** (64-design non-ML database) and **$44$** (8-fold CNN warm start, 0.078% gap after repair).
 - **Full-Cost Break-Even Audit & 14-Test Suite** ([`src/loop/`](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/src/loop/README.md), [`src/tests/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/tests)): Quantifies break-even reuse count $N^* = (C_{\text{data}} + C_{\text{train}}) / (\bar{C}_{\text{base}} - \bar{C}_{\text{ML}})$. Shows why stale pressure-drop estimates induce MMA constraint-pricing failures inside the loop (0/48 in Experiment B, 0/12 vs. 12/12 full-order control in B′) and why R3 CNN breaks even against the non-ML database only after **$2{,}300\text{–}22{,}000$** queries.
 
-| Optimised Channels & Thermal Field | Layout-Prediction Learning Curve & Total Cost |
-| :---: | :---: |
-| ![Channel temperature and speed fields](assets/thermofluid_channels.png) | ![Layout prediction and break-even cost](assets/thermofluid_learning_cost.png) |
+![Channel temperature and speed fields](assets/thermofluid_channels.png)
+
+![Layout prediction and break-even cost](assets/thermofluid_learning_cost.png)
 
 ---
 
@@ -38,9 +38,9 @@ Reproduced board-level FCBGA warpage from Shih et al. (2023) using ANSYS APDL / 
 - **Cross-solver verification**: COMSOL matches APDL to **5 significant figures**; APDL vs. Workbench differs by -0.07%.
 - **Calibration & sensitivity**: Calibrated effective stress-free temperature to $T_{\text{eff}} = 81.0\,^\circ\text{C}$ matching the $122\,\mu\text{m}$ shadow-moiré measurement (vs. $286.9\,\mu\text{m}$ at nominal $150\,^\circ\text{C}$), with parametric sensitivity across substrate CTE (±10% $\Rightarrow 75.8\text{–}87.5\,^\circ\text{C}$).
 
-| Uncalibrated vs. Calibrated Warpage | $T_{\text{eff}}$ Calibration & Sensitivity |
-| :---: | :---: |
-| ![FCBGA warpage contours](assets/fcbga_warpage_contours.png) | ![FCBGA calibration and sensitivity](assets/fcbga_calibration.png) |
+![FCBGA warpage contours](assets/fcbga_warpage_contours.png)
+
+![FCBGA calibration and sensitivity](assets/fcbga_calibration.png)
 
 ---
 

@@ -34,9 +34,9 @@ $$N^{*} = \frac{C_{\text{data}} + C_{\text{train}}}{\bar{C}_{\text{base}} - \bar
 
    - 揭示闭环代理失稳机理：过时的压降约束值诱导 MMA 交叉定价买下约束违反，即使引入约束回退（实验 B `0/48`、B′ `0/12` vs 全阶对照 `12/12`）仍无法收口；循环外 CNN 相对 64 样本数据库需 **$2{,}300\text{–}22{,}000$ 次** 新工况才能回本。
 
-| 流道温度场与 Fluent 对照 | 跨条件布局预测学习曲线与全成本盈亏平衡 |
-| :---: | :---: |
-| ![流道温度场与流速对比](assets/thermofluid_channels.png) | ![布局预测与全成本回本曲线](assets/thermofluid_learning_cost.png) |
+![流道温度场与流速对比](assets/thermofluid_channels.png)
+
+![布局预测与全成本回本曲线](assets/thermofluid_learning_cost.png)
 
 ---
 
@@ -47,9 +47,9 @@ $$N^{*} = \frac{C_{\text{data}} + C_{\text{train}}}{\bar{C}_{\text{base}} - \bar
 - **多工具交叉校核**：使用 ANSYS APDL / Workbench 批处理与 COMSOL Multiphysics 手工建模对照，COMSOL 与 APDL 结果保持 **5 位有效数字一致**，APDL 与 Workbench 偏差 -0.07%。
 - **参数标定与敏感性分析**：以文献实测阵列区翘曲 $122\,\mu\text{m}$ 为基准，将有效无应力温度标定至 $T_{\text{eff}} = 81.0\,^\circ\text{C}$（文献给定名义值 $150\,^\circ\text{C}$ 对应 $286.9\,\mu\text{m}$），并量化基板面内热膨胀系数（±10% 对应 $T_{\text{eff}} \in [75.8, 87.5]\,^\circ\text{C}$）等关键材料参数敏感性。
 
-| 标定前后底部翘曲云图对比 | 有效无应力温度标定与参数敏感性 |
-| :---: | :---: |
-| ![FCBGA 翘曲云图对比](assets/fcbga_warpage_contours.png) | ![FCBGA 标定与敏感性](assets/fcbga_calibration.png) |
+![FCBGA 翘曲云图对比](assets/fcbga_warpage_contours.png)
+
+![FCBGA 标定与敏感性](assets/fcbga_calibration.png)
 
 ---
 
