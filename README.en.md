@@ -1,57 +1,62 @@
 # Yu Rong (肜誉) · Thermofluid CFD · Electronics Thermal–Mechanical FEA · Physics–ML Portfolio
 
-> M.Eng in Mechanical Engineering (Computational Mechanics), The University of Sydney (Graduating Dec 2026)  
-> 2 Years Semiconductor Etch Equipment Engineer, SMIC Shenzhen (2022–2024)  
-> Focus Areas: **CAE Structural & Thermal–Fluid Simulation · Cooling Systems & Thermofluid CFD · Semiconductor / Precision Equipment Engineering**  
+> M.Eng in Mechanical Engineering (Computational Mechanics), The University of Sydney (Dec 2026)  
+> 2 Years Semiconductor Etch Equipment Engineer, SMIC Shenzhen (2022.08–2024.07)  
+> Focus Areas: **CAE Structural & Thermal–Fluid Simulation · Cooling Systems & Thermofluid CFD · Semiconductor / Precision Equipment Engineering** (Contact details available in resume PDF)  
 > [中文主页 (Chinese Overview)](README.md) · [Flagship Repo `thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)
 
 ---
 
-## Portfolio Architecture & Project Relationships
+## Highlights & Portfolio Architecture
 
-This portfolio centers on **high-power electronics thermal management and package thermal–mechanical reliability**, organized into two complementary engineering tracks (only Project 1 has a standalone code repository; all other engineering benchmarks and validation summaries are hosted directly on this profile):
+- **Custom Solver & Physics–ML Audit**: Built a 2D thermofluid FEM and exact discrete adjoint solver in MATLAB (Fluent check: **-28.50%** objective temperature rise) with a full-cost break-even audit of PyTorch surrogates ([`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)).
+- **3D Cold-Plate CFD & Benchmarking**: Completed 3-grid convergence (**GCI ≤ 0.62%**) and 6-case literature benchmarking in ANSYS Fluent 2024 R1 for a copper microchannel cold plate.
+- **Package Thermal–Mechanical FEA**: Reproduced FCBGA bare-package warpage across APDL, Workbench, and COMSOL (5-sig-fig agreement), calibrated effective stress-free temperature to **81.0 °C**, and analyzed 50 W operational coupling.
+
+This portfolio centers on **high-power electronics thermal management and package thermal–mechanical reliability**, organized into two independent engineering tracks with distinct geometries and solvers (only Project 1 has a standalone code repository; all other benchmarks are summarized here with figures and local verification records):
 
 ```mermaid
 flowchart LR
     Root["High-Power Electronics Thermal Management & Reliability"]
 
-    subgraph Cooling["Track 1: Cooling Side / Thermofluid CFD & Liquid Cooling"]
+    subgraph Cooling["Track 1: Liquid Cooling Side (Flow & Conjugate Heat Transfer)"]
         direction TB
-        P1["Project 1: 2D Thermofluid TO + Physics-ML Audit<br/>MATLAB Custom FEM/Adjoint + PyTorch + 2D Fluent Check<br/>Standalone Repo: Excalibursoran/thermofluid-forced-to"]
-        P2["Project 2: 3D Microchannel Cold-Plate CHT Benchmarking<br/>ANSYS Fluent 2024 R1 | 100/200 W/cm² | 6 Cases<br/>Qu & Mudawar (2002) Experimental & Numerical Validation"]
-        P1 -->|"2D solver foundation → 3D high-flux cold-plate extension"| P2
+        P1["Project 1: 2D Thermofluid TO & Full-Cost ML Audit<br/>MATLAB FEM/Adjoint · PyTorch · 2D Fluent Check<br/>Standalone Repo: thermofluid-forced-to"]
+        P2["Project 2: 3D Microchannel Cold-Plate CHT Benchmarking<br/>ANSYS Fluent 2024 R1 · 100/200 W/cm² · 6 Cases<br/>Qu & Mudawar (2002) Straight-Channel Benchmarking"]
+        P1 -. "Shared cooling domain · independent geometry & equations (P2 does not validate P1)" .- P2
     end
 
-    subgraph Packaging["Track 2: Heat-Source Side / Packaging & Thermo-Structural FEA"]
+    subgraph Packaging["Track 2: Packaging & Thermo-Structural FEA (Structure & Thermal Stress)"]
         direction TB
-        P3["Project 3: FCBGA Package Thermal-Mechanical Warpage FEA<br/>ANSYS APDL/WB + COMSOL | 50 W Operational Coupling<br/>Shih et al. (2023) Reproduction & Calibration"]
-        P4["Topic 4: Thermoelastic Topology Optimisation<br/>Sequential Thermal-Structural Adjoint + Projected Newton MMA<br/>Ooms et al. (2023) Benchmark"]
-        P3 -.->|"Thermal-gradient warpage → algorithmic mitigation"| P4
+        P3["Project 3: FCBGA Package Thermal-Mechanical Warpage FEA<br/>ANSYS APDL/WB + COMSOL · 50 W Operational Coupling<br/>Shih et al. (2023) Bare-Package Reproduction & Calibration"]
+        P4["Project 4: Thermoelastic Topology Optimisation (Method Validation)<br/>Sequential Thermal-Elastic Adjoint · Projected Newton MMA<br/>Thesis Ch. 8 Companion Study (Ooms et al. 2023)"]
+        P3 -. "Shared thermal-deformation theme · independent geometry & loads" .- P4
     end
 
     Root --> Cooling
     Root --> Packaging
 ```
 
-### Quick Navigation & Track Overview
+### Quick Navigation & Evidence Status
 
-| Engineering Track | Project & Scope | Core Tools & Methods | Role in Portfolio | Direct Links |
+| Engineering Track | Project & Scope | Core Tools & Methods | Role & Evidence Status | Direct Links |
 |---|---|---|---|---|
-| **Track 1: Cooling Side** | **1. Forced-Convection TO & Full-Cost ML Audit** | MATLAB (custom FEM / adjoints / MMA), PyTorch, 2D Fluent check | Algorithm & Physics–ML foundation (standalone open-source repo) | [`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to) · [ML Pipeline](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md) · [Details](#1-forced-convection-topology-optimisation-and-full-cost-ml-audit) |
-| **Track 1: Cooling Side** | **2. 3D Microchannel Cold-Plate CHT & Benchmarking** | ANSYS Fluent 2024 R1 (3D CHT, $\mu(T)$, 3-grid GCI) | Commercial-CFD extension from 2D theory to 3D high-flux engineering validation | [Details](#2-3d-microchannel-cold-plate-cht-and-multi-case-benchmarking-ansys-fluent-2024-r1) |
-| **Track 2: Packaging Side** | **3. FCBGA Package Thermal–Mechanical Warpage FEA** | ANSYS APDL / Workbench + COMSOL Multiphysics | Heat-source / package reliability side complementing liquid cooling | [Details](#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction) |
-| **Track 2: Packaging Side** | **4. Thermoelastic Topology Optimisation** | Sequential thermal–elastic adjoints, projected Newton MMA | Algorithmic suppression of thermal-gradient-induced deformation | [Details](#4-thermoelastic-topology-optimisation) |
+| **Track 1: Liquid Cooling** | **1. Forced-Convection TO & Full-Cost ML Audit** | MATLAB (FEM / adjoints / MMA), PyTorch, 2D Fluent check | Algorithm & Physics–ML foundation; **public code & 14 tests** | [`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to) · [ML Pipeline](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md) · [Details](#1-forced-convection-topology-optimisation-and-full-cost-ml-audit) |
+| **Track 1: Liquid Cooling** | **2. 3D Microchannel Cold-Plate CHT & Benchmarking** | ANSYS Fluent 2024 R1 (3D CHT, μ(T), 3-grid GCI) | Commercial-CFD 3D benchmarking (independent of P1 layout); **figures here + local logs** | [Details](#2-3d-microchannel-cold-plate-cht-and-multi-case-benchmarking-ansys-fluent-2024-r1) |
+| **Track 2: Packaging & FEA** | **3. FCBGA Package Thermal–Mechanical Warpage FEA** | ANSYS APDL / Workbench (batch) + COMSOL (manual) | Heat-source / package warpage & operational coupling; **figures here + local reports** | [Details](#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction) |
+| **Track 2: Packaging & FEA** | **4. Thermoelastic Topology Optimisation** | Sequential thermal–elastic adjoints, projected Newton MMA | Thesis Ch. 8 validation study (Ooms 2023); **metrics here (local code)** | [Details](#4-thermoelastic-topology-optimisation) |
 
 ---
 
-## Track 1: Cooling Side / Thermofluid CFD & Liquid Cooling
+## Track 1: Liquid Cooling Side (Flow & Conjugate Heat Transfer)
 
 ### 1. Forced-Convection Topology Optimisation and Full-Cost ML Audit
 
-> **Role**: Solver & AI-acceleration foundation · Flagship repository: **[`Excalibursoran/thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)** (`v1.8.0-dev-backoff` frozen thesis baseline; `v1.8.1-dev-review` code-review patch).
+> **Role & Attribution**: Solver & AI-acceleration foundation · Flagship repository: **[`Excalibursoran/thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)** (`v1.8.0-dev-backoff` thesis baseline; `v1.8.1-dev-review` code-review patch). The author directed formulation, implementation, registered experiments, and analysis; early solver scaffolding used Codex prototypes and Claude assisted with code review and verification (documented in repo).
 
-- **Coupled Thermofluid FEM & Exact Adjoints** ([`src/physics/`](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/src/physics/README.md), [`src/ns/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/ns), [`src/opt/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/opt)): MATLAB finite-element implementation for steady 2D Stokes–Brinkman + conserved convection–diffusion, exact discrete adjoint sensitivities, Navier–Stokes–Brinkman Newton/chord solver (verified up to $Re_D = 15.7$), and self-written MMA. Under a **2× straight-channel pressure-drop constraint**, crisp re-analysis reduces objective temperature rise by **28.3%** vs. a straight channel and **12.5%** vs. the best hand-drawn channel (ANSYS Fluent CHT check: -28.50% and -12.66%).
-- **Physics–ML Hybrid Surrogates** ([`ml/`](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md), [`src/r3/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/r3)): In-process MATLAB–PyTorch inference bridge, conditional U-Net in-loop surrogate, NS InitCNN, and cross-condition layout prediction (R3 across 95 conditions: 64 train / 16 test / 15 slice) cutting median solves from **$223$** (cold start) to **$52.5$** (64-design non-ML database) and **$44$** (8-fold CNN warm start, 0.078% gap after repair).
+- **Coupled Thermofluid FEM & Exact Adjoints** ([`src/physics/`](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/src/physics/README.md), [`src/ns/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/ns), [`src/opt/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/opt)): MATLAB finite-element implementation for steady 2D Stokes–Brinkman + conserved convection–diffusion, exact discrete adjoint sensitivities, Navier–Stokes–Brinkman Newton/chord solver (verified up to $`Re_D = 15.7`$), and self-written MMA.
+  - **Verification Panel**: Ported regression matches reference snapshots ($J$ rel. diff $\le 10^{-14}$; gradients, pressure drop, and state fields bitwise identical), second-order Taylor slopes $\approx 2.00$, `testThermalConsistency` bitwise parity across thermal operators (14/14 tests pass). Under a **2× straight-channel pressure-drop constraint**, crisp re-analysis reduces objective temperature rise by **28.3%** vs. a straight channel and **12.5%** vs. the best hand-drawn channel (2D ANSYS Fluent CHT check: -28.50% and -12.66%).
+- **Physics–ML Hybrid Surrogates** ([`ml/`](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md), [`src/r3/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/r3)): In-process MATLAB–PyTorch inference bridge, conditional U-Net in-loop surrogate, NS InitCNN, and cross-condition layout prediction (R3 across 95 conditions: 64 train / 16 test / 15 slice) cutting median solves on the 16 test cases from **$223$** (cold start) to **$52.5$** (64-design non-ML database) and **$44$** (8-fold CNN warm start, 0.078% median gap on 13/16 cases after repair).
 - **Full-Cost Break-Even Audit & 14-Test Suite** ([`src/loop/`](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/src/loop/README.md), [`src/tests/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/tests)): Quantifies break-even reuse count $`N^* = (C_{\text{data}} + C_{\text{train}}) / (\bar{C}_{\text{base}} - \bar{C}_{\text{ML}})`$. Shows why stale pressure-drop estimates induce MMA constraint-pricing failures inside the loop (0/48 in Experiment B, 0/12 vs. 12/12 full-order control in B′) and why R3 CNN breaks even against the non-ML database only after **$2{,}300\text{–}22{,}000$** queries.
 
 ![Channel temperature and speed fields](assets/thermofluid_channels.png)
@@ -62,14 +67,14 @@ flowchart LR
 
 ### 2. 3D Microchannel Cold-Plate CHT and Multi-Case Benchmarking (ANSYS Fluent 2024 R1)
 
-> **Relation to Project 1**: While Project 1 develops 2D constant-property topology optimisation and ML surrogates, this project extends the cooling track into **3D high-flux engineering cold-plate CHT** in commercial ANSYS Fluent with full experimental benchmarking.
+> **Relation to Project 1**: While Project 1 develops 2D constant-property topology optimisation and ML surrogates, this project is **modelled independently in ANSYS Fluent** on the straight rectangular copper microchannel unit cell of Qu & Mudawar (2002); it does **not** validate Project 1's optimised layouts or represent a 3D extrusion of Project 1.
 
-Built a 3D conjugate heat transfer (CHT) unit-cell model (copper base, water microchannel, polycarbonate cover) with piecewise-linear temperature-dependent water viscosity $\mu(T)$ and second-order upwind discretization against Qu & Mudawar (2002) across **6 operating points ($100/200\ \mathrm{W/cm^2}$, $Re = 226\text{–}1454$)**:
+Built a 3D conjugate heat transfer (CHT) unit-cell model (copper base, water microchannel, polycarbonate cover) with piecewise-linear temperature-dependent water viscosity $\mu(T)$, SIMPLE coupling, second-order pressure, and second-order upwind momentum/energy schemes across **6 operating points ($100/200\ \mathrm{W/cm^2}$, $Re = 226\text{–}1454$)**:
 
-- **3-Grid Convergence ($Re = 890,\ 100\ \mathrm{W/cm^2}$)**: Structured orthogonal Hex8 meshes (111,780 / 252,000 / 550,095 cells) show strictly **monotone convergence** across $\Delta p_{\mathrm{ch}}$ ($33.35\ \mathrm{kPa}$), $\Delta T_{\mathrm{out}}$ ($10.68\ \mathrm{K}$), peak bottom rise ($50.55\ \mathrm{K}$), and TC4 rise ($42.14\ \mathrm{K}$), with Celik (2008) **$\mathrm{GCI}_{21} \le 0.62$%** ($\Delta p$: 0.62%, $T_{\mathrm{bot,max}}$: 0.44%). Energy imbalance is $\le 0.000014$% across all 6 cases, with outlet temperature rise matching hand-calculated enthalpy balance within $0.014\ \mathrm{K}$.
-- **Multi-Case Validation & Physics Breakdown** (digitized Fig. 4b & Fig. 7a/b):
-  - At low Reynolds number ($Re = 226$, $42.05\ \mathrm{K}$ water rise), all 4 thermocouples match experiments within **2.40% RMS** (all $\le 4$%); at higher $Re$ and heat flux, Fluent follows the same upward offset trend as Qu & Mudawar's own numerical curves (+8%–20%), traced to simplified underside air slots and entrance/roughness effects;
-  - Higher heat flux ($200\ \mathrm{W/cm^2}$) reduces channel pressure drop vs. $100\ \mathrm{W/cm^2}$ at comparable $Re$ due to lower $\mu(T)$, while the offset against total plenum-to-plenum $\Delta P$ ($+1.25\text{–}+11.37\ \mathrm{kPa}$) scales monotonically with $\rho u_{\mathrm{in}}^2$ contraction/expansion minor losses (Eqs. 18–22).
+- **3-Grid Convergence ($Re = 890,\ 100\ \mathrm{W/cm^2}$, $`r_{32}=1.311,\ r_{21}=1.297`$)**: Structured orthogonal Hex8 meshes (111,780 / 252,000 / 550,095 cells) show strictly **monotone convergence** (production 252k-mesh values: $\Delta p_{\mathrm{ch}} = 33.35\ \mathrm{kPa}$, $\Delta T_{\mathrm{out}} = 10.68\ \mathrm{K}$, heated-bottom peak rise $50.55\ \mathrm{K}$, and TC4 rise $42.14\ \mathrm{K}$), with Celik (2008) **$\mathrm{GCI}_{21} \le 0.62$%** ($\Delta p$: 0.62%, heated-bottom peak rise: 0.44%, TC4 rise: 0.52%). Energy imbalance is $\le 0.000014$% across all 6 cases, with outlet temperature rise matching hand-calculated enthalpy balance within $0.015\ \mathrm{K}$.
+- **Multi-Case Benchmarking & Discrepancy Breakdown** (digitized Fig. 4b & Fig. 7a/b):
+  - **Thermocouple Criteria & Trends**: Against a self-imposed $\le 10$% per-sensor criterion, only $Re = 226$ ($42.05\ \mathrm{K}$ water rise) passes on all 4 sensors (**2.40% RMS**, max point error 3.99%). At higher $Re$ and heat flux, pass counts drop ($Re = 890$: 2/4, 9.78% RMS; `q200_Re442`: 3/4, 9.78% RMS; `Re = 1454 / 864 / 1220`: 0/4, 14.0%–15.7% RMS; individual point deviations +2.9% to +19.7%). At $Re = 890$, Fluent sits within $\le 1.6\ \mathrm{K}$ of Qu & Mudawar's own numerical curve (both above experiments). **Candidate discrepancy sources (unisolated)** include viscosity treatment (mean-$T$ constant vs. local $\mu(T)$), simplified underside 1.6 mm air slots, and digitization/thermocouple uncertainty ($\approx \pm 0.5^\circ\mathrm{C}$ combined).
+  - **Pressure Drop & Minor-Loss Scaling**: At comparable $Re$ ($864$ vs. $890$), $200\ \mathrm{W/cm^2}$ yields lower channel $\Delta p$ ($25.30\ \mathrm{kPa}$) than $100\ \mathrm{W/cm^2}$ ($33.35\ \mathrm{kPa}$) due to lower $\mu(T)$. Within each heat-flux series, the offset between Qu & Mudawar's numerical total $\Delta P$ and Fluent channel $\Delta p$ rises monotonically with $Re$ ($+1.25 / +4.03 / +11.37\ \mathrm{kPa}$ at $100\ \mathrm{W/cm^2}$; $+3.63 / +4.64 / +8.40\ \mathrm{kPa}$ at $200\ \mathrm{W/cm^2}$). For $Re \ge 864$, this offset corresponds to $1.0\text{–}1.2$ channel dynamic heads, consistent in order of magnitude with plenum contraction/expansion minor losses (Eqs. 18–22), whereas low-$Re$ cases ($Re = 226,\ 890$) show channel $\Delta p$ exceeding measured total $\Delta P$, indicating remaining viscosity-model and low-$\Delta P$ measurement effects.
 
 ![A1 6-case thermocouple validation](assets/coldplate_fig7_all6.png)
 
@@ -77,16 +82,16 @@ Built a 3D conjugate heat transfer (CHT) unit-cell model (copper base, water mic
 
 ---
 
-## Track 2: Heat-Source Side / Packaging & Thermo-Structural FEA
+## Track 2: Packaging & Thermo-Structural FEA (Structure & Thermal Stress)
 
 ### 3. FCBGA Package Thermal–Mechanical Warpage FEA (Literature Reproduction)
 
-> **Relation to Track 1**: Track 1 addresses the liquid-cooling heat sink side; this project addresses the **chip/package side**—thermo-mechanical warpage, stress-free temperature calibration, and operational junction-temperature coupling.
+> **Relation to Track 1**: Track 1 addresses the liquid-cooling heat sink side; this project addresses the **package heat-source side**—thermo-mechanical warpage, stress-free temperature calibration, and operational junction-temperature coupling.
 
-Reproduced board-level FCBGA warpage from Shih et al. (2023) using ANSYS APDL / Workbench and COMSOL Multiphysics:
+Reproduced bare-package ball-array warpage from Shih et al. (2023) using ANSYS APDL / Workbench (batch) and COMSOL Multiphysics (manual):
 
-- **Cross-solver verification**: COMSOL matches APDL to **5 significant figures**; APDL vs. Workbench differs by -0.07%.
-- **Calibration & sensitivity**: Calibrated effective stress-free temperature to $T_{\text{eff}} = 81.0^\circ\text{C}$ matching the $122\ \mu\text{m}$ shadow-moiré measurement (vs. $286.9\ \mu\text{m}$ at nominal $150^\circ\text{C}$), with parametric sensitivity across substrate CTE (±10% $\Rightarrow 75.8\text{–}87.5^\circ\text{C}$).
+- **Cross-solver verification**: COMSOL matches APDL to **5 significant figures** on maximum bottom warpage and corner point $(19.3,\ 19.3,\ 0)$; APDL vs. Workbench differs by -0.07%.
+- **Calibration & sensitivity**: Calibrated effective stress-free temperature to $`T_{\text{eff}} = 81.0^\circ\text{C}`$ matching the $122\ \mu\text{m}$ shadow-moiré measurement (vs. COMSOL $286.9\ \mu\text{m}$ / APDL $286.7\ \mu\text{m}$ at nominal $150^\circ\text{C}$), with parametric sensitivity across substrate CTE (±10% $\Rightarrow 75.8\text{–}87.5^\circ\text{C}$).
 - **Operational thermal–mechanical state (H1, COMSOL)**: Under $50\ \text{W}$ chip heat dissipation and equivalent top convection, junction temperature reaches $54.16^\circ\text{C}$ and array warpage drops to $68.49\ \mu\text{m}$ (**−43.9%** vs. $122.02\ \mu\text{m}$ at room temperature).
 
 ![FCBGA warpage contours](assets/fcbga_warpage_contours.png)
@@ -97,10 +102,10 @@ Reproduced board-level FCBGA warpage from Shih et al. (2023) using ANSYS APDL / 
 
 ### 4. Thermoelastic Topology Optimisation
 
-> **Role**: Algorithmic mitigation of thermal-gradient-induced structural deformation using sequential thermal–elastic adjoint sensitivities.
+> **Role**: Companion 2D validation study for Thesis Ch. 8 (reproducing Ooms et al., 2023; independent of the FCBGA geometry), targeting thermal-gradient-induced deformation via sequential thermal–elastic adjoint sensitivities.
 
-- Sequential thermal–structural adjoint sensitivity analysis (verified to $10^{-10}$ against Ooms et al., 2023) to suppress thermal-gradient-induced deformation under a ≤ 10% stiffness-loss constraint.
-- Reduces filtered squared-displacement objective by **28.3%** (**19.0%** after crisp thresholding; **15.3%** RMS displacement reduction), with projected Newton dual subproblem solver delivering a **4.8×** speedup.
+- Same-design reproduction matches Ooms et al. (2023) displacements/compliance to $\sim 10^{-10}$ (analytic sensitivities verified to $\sim 10^{-8}$) under a compliance limit $\le 1.10\times$ mechanical baseline (1.05× in Case C2).
+- Reduces filtered squared-displacement objective by **28.3%** (**19.0%** after crisp thresholding; **15.3%** RMS displacement reduction), while switching the MMA dual subproblem to projected Newton cuts full 80×40 (60-step) wall-clock time by **~4.8–5.0×**.
 
 ---
 
@@ -108,4 +113,4 @@ Reproduced board-level FCBGA warpage from Shih et al. (2023) using ANSYS APDL / 
 
 - **Simulation & CAD**: ANSYS (Fluent / Mechanical / APDL / Workbench), COMSOL Multiphysics, MATLAB (FEM & discrete adjoints), SolidWorks / Siemens NX / AutoCAD
 - **Computing & Automation**: Python (PyTorch, NumPy, SciPy, Matplotlib, headless Fluent/WB batch pipelines), Git / Linux workflows
-- **Field & Facilities Experience**: 2 years as FE Etch Equipment Engineer at SMIC Shenzhen (Mattson A2 / LAM / KLA installation & acceptance, chiller/cooling-loop overhaul, vacuum/RF/MFC troubleshooting, SPC/DOE root-cause closure)
+- **Field & Facilities Experience**: 2 years as FE Etch Equipment Engineer at SMIC Shenzhen (Mattson A2 / LAM / KLA installation & acceptance, chiller/cooling-loop overhaul and improvement, vacuum/RF/MFC troubleshooting, SPC/DOE root-cause closure)

@@ -1,67 +1,72 @@
-# 热流体仿真 / 微电子封装热–力 FEA / AI 辅助仿真作品集
+# 肜誉（Yu Rong）· 热流体 CFD · 微电子封装热–力 FEA · Physics–ML 作品集
 
-> Master of Mechanical Engineering, The University of Sydney｜2 年中芯国际（SMIC）半导体刻蚀设备工程经验
-> [English Version](README.en.md) · [开源旗舰仓库 `thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)
+> 悉尼大学 机械工程（计算力学）硕士（2026.12）｜2 年中芯国际（SMIC 深圳，2022.08–2024.07）半导体刻蚀设备工程经验  
+> 关注方向：**CAE 结构与热流体仿真 · 液冷与热管理 CFD · 半导体 / 精密设备研发与仿真**（联系方式见简历 PDF）  
+> [English Version](README.en.md) · [开源旗舰仓库 `thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)（[中文导读](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/README.zh-CN.md)）
 
 ---
 
-## 项目全景与结构关系
+## 核心亮点与项目全景
 
-本作品集围绕**高功率电子芯片热管理与封装热–力可靠性**展开，分为两条相互独立、能力互补的工程主线（其中仅项目一拆出独立开源代码仓库，其余工程算例与验证总结均集中展示于本主页）：
+- **底层算法与 AI 成本审计**：用 MATLAB 从零实现二维流热耦合有限元与精确离散伴随（Fluent 复核目标温升 **-28.50%**），并对 PyTorch 代理做全成本盈亏平衡审计（[开源仓库 `thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)）。
+- **三维液冷 CFD 与多工况对标**：用 ANSYS Fluent 2024 R1 完成铜微通道冷板 3D 共轭传热三网格收敛（**GCI ≤ 0.62%**）与 6 工况文献对标。
+- **封装热–力 FEA 交叉校核**：复现 FCBGA 裸封装翘曲实验，APDL / Workbench / COMSOL 交叉一致至 5 位有效数字，标定有效无应力温度至 **81.0 °C** 并完成 50 W 工作态分析。
+
+本作品集围绕**高功率电子芯片热管理与封装热–力可靠性**展开，按物理问题分为两条相互独立、几何与求解器各自成体系的工程主线（仅项目一拆出独立开源代码仓库，其余项目均于本主页汇总指标、图件与验证口径）：
 
 ```mermaid
 flowchart LR
     Root["高功率芯片热管理与热-力可靠性作品集"]
 
-    subgraph Cooling["主线一：冷却端 / 热流体仿真与液冷设计"]
+    subgraph Cooling["主线一：液冷散热端（流场与共轭传热）"]
         direction TB
-        P1["项目一：2D 流热耦合拓扑优化 + Physics-ML 审计<br/>MATLAB 自研 FEM/伴随 + PyTorch + 2D Fluent 复核<br/>开源仓库: Excalibursoran/thermofluid-forced-to"]
-        P2["项目二：3D 微通道冷板共轭传热与多工况对标<br/>ANSYS Fluent 2024 R1 | 100/200 W/cm² | 6 工况<br/>Qu & Mudawar (2002) 实验与数值对标"]
-        P1 -->|"2D 算法底座 → 3D 真实高热流工程延伸"| P2
+        P1["项目一：2D 流热耦合拓扑优化与 ML 全成本评估<br/>MATLAB FEM/伴随 · PyTorch · 2D Fluent 复核<br/>独立开源仓库: thermofluid-forced-to"]
+        P2["项目二：3D 微通道冷板共轭传热与多工况对标<br/>ANSYS Fluent 2024 R1 · 100/200 W/cm² · 6 工况<br/>Qu & Mudawar (2002) 直微通道文献对标"]
+        P1 -. "同属液冷散热 · 几何与方程独立（项目二不验证项目一流道）" .- P2
     end
 
-    subgraph Packaging["主线二：发热端 / 芯片封装与热-结构 FEA"]
+    subgraph Packaging["主线二：封装热-力与结构优化（结构与热应力）"]
         direction TB
-        P3["项目三：FCBGA 芯片封装热-力翘曲有限元复现<br/>ANSYS APDL/WB + COMSOL | 50 W 工作态耦合<br/>Shih et al. (2023) 文献复现与参数标定"]
-        P4["专题四：热-结构耦合拓扑优化<br/>顺序传热-线弹性伴随 + 投影牛顿 MMA<br/>Ooms et al. (2023) 基准验证"]
-        P3 -.->|"热梯度引发热致变形 → 算法级结构抑制"| P4
+        P3["项目三：FCBGA 封装热-力翘曲有限元复现<br/>ANSYS APDL/WB + COMSOL · 50 W 工作态耦合<br/>Shih et al. (2023) 裸封装翘曲复现与标定"]
+        P4["项目四：热-结构耦合拓扑优化（方法验证专题）<br/>顺序热-力伴随 · 投影牛顿 MMA · 毕设第 8 章配套<br/>Ooms et al. (2023) 二维算例对照"]
+        P3 -. "同属热致变形主题 · 几何与工况独立" .- P4
     end
 
     Root --> Cooling
     Root --> Packaging
 ```
 
-### 快速导航与项目定位
+### 快速导航与证据状态
 
-| 工程主线 | 项目与核心内容 | 工具与技术栈 | 在整体结构中的定位 | 入口 |
+| 工程主线 | 项目与核心内容 | 工具与方法 | 定位与证据状态 | 入口 |
 |---|---|---|---|---|
-| **主线一：冷却端** | **一、流热耦合冷却流道拓扑优化与 ML 全成本评估** | MATLAB（自研 FEM / 离散伴随 / MMA）、PyTorch、2D Fluent 复核 | 底层算法与 Physics–ML 底座（唯一独立代码仓库） | [`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to) · [ML 管线](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md) · [详情](#一-流热耦合冷却流道拓扑优化与机器学习加速全成本评估开源旗舰仓库) |
-| **主线一：冷却端** | **二、微通道冷板三维共轭传热与多工况对标** | ANSYS Fluent 2024 R1（3D CHT、 $\mu(T)$ 、三网格 GCI） | 从 2D 无量纲机理向 3D 高热流工程冷板的商业 CFD 延伸与实验对标 | [详情](#二-微通道冷板三维共轭传热仿真与多工况文献对标ansys-fluent-2024-r1) |
-| **主线二：封装端** | **三、FCBGA 芯片封装热–力翘曲有限元复现** | ANSYS APDL / Workbench + COMSOL Multiphysics | 面向芯片/封装发热侧的热应力、翘曲标定与工作态耦合分析 | [详情](#三-fcbga-芯片封装热力翘曲有限元复现公开文献复现) |
-| **主线二：封装端** | **四、热–结构耦合拓扑优化** | 顺序传热–线弹性伴随、投影牛顿法 MMA | 针对温度梯度热致变形的结构级优化算法补充专题 | [详情](#四-热结构耦合拓扑优化温度梯度下热致变形控制) |
+| **主线一：液冷散热** | **一、流热耦合冷却流道拓扑优化与全成本评估** | MATLAB（FEM / 离散伴随 / MMA）、PyTorch、2D Fluent 复核 | 底层算法与 Physics–ML 审计；**公开代码与完整测试** | [`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to) · [ML 管线](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md) · [详情](#一-流热耦合冷却流道拓扑优化与全成本评估开源旗舰仓库) |
+| **主线一：液冷散热** | **二、微通道冷板三维共轭传热与多工况对标** | ANSYS Fluent 2024 R1（3D CHT、μ(T)、三网格 GCI） | 商业 CFD 3D 工程对标（独立模型，非项目一三维化）；**本页图表与本地日志** | [详情](#二-微通道冷板三维共轭传热与多工况文献对标ansys-fluent-2024-r1) |
+| **主线二：封装热–力** | **三、FCBGA 封装热–力翘曲有限元复现** | ANSYS APDL / Workbench（批处理）+ COMSOL（手工建模） | 芯片封装端热–力标定与工作态耦合；**本页图表与本地报告（未建独立仓）** | [详情](#三-fcbga-封装热力翘曲有限元复现公开文献复现) |
+| **主线二：封装热–力** | **四、热–结构耦合拓扑优化** | 顺序传热–线弹性伴随、投影牛顿法 MMA | 毕设第 8 章配套方法验证（复现 Ooms 2023）；**本页指标（本地代码未公开）** | [详情](#四-热结构耦合拓扑优化温度梯度下热致变形控制) |
 
 ---
 
-## 主线一：冷却端 / 热流体仿真与液冷设计
+## 主线一：液冷散热端（流场与共轭传热）
 
-### 一、 流热耦合冷却流道拓扑优化与机器学习加速全成本评估（开源旗舰仓库）
+### 一、 流热耦合冷却流道拓扑优化与全成本评估（开源旗舰仓库）
 
-> **定位**：底层求解器与 AI 加速算法底座 · 仓库地址：**[`Excalibursoran/thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)**（含论文基线标签 `v1.8.0-dev-backoff` 与代码审查补丁 `v1.8.1-dev-review`）
+> **定位与贡献边界**：底层求解器与 Physics–ML 成本审计仓库 **[`Excalibursoran/thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)**（`v1.8.0-dev-backoff` 论文基线、`v1.8.1-dev-review` 审查补丁）。本人主导问题建模、代码实现、预注册实验与结果分析；早期求解器脚手架参考过 Codex 原型，Claude 协助代码审查与文档校核（详见仓库贡献声明）。
 
 本项目围绕二维常物性强制对流散热拓扑优化，采用**一仓三入口**组织：
 
 1. **有限元求解与精确伴随**（[`src/physics/`](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/src/physics/README.md)、[`src/ns/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/ns)、[`src/opt/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/opt)）
-   - 用 MATLAB 实现二维 Stokes–Brinkman 流动与守恒型对流扩散耦合有限元程序、全链精确离散伴随、Navier–Stokes–Brinkman 牛顿/弦法求解器（验证至 $Re_D = 15.7$ ）以及自写 MMA 优化器。
-   - **验证面板**：移植回归逐位复现参考快照（R2024b $\le 10^{-14}$ ）、Stokes 与全链二阶泰勒梯度斜率 $\approx 2.00$ 、双热算子装配逐位一致（`testThermalConsistency`）；以 **2 倍直通道压降为上限约束**，清晰化复算目标温升比直通道低 **28.3%**、比最佳手绘通道低 **12.5%**（ANSYS Fluent 共轭传热复核分别为 -28.50% 与 -12.66%）。
+   - 用 MATLAB 实现二维 Stokes–Brinkman 流动与守恒型对流扩散耦合有限元程序、全链精确离散伴随、Navier–Stokes–Brinkman 牛顿/弦法求解器（验证至 $`Re_D = 15.7`$ ）以及自写 MMA 优化器。
+   - **验证面板**：移植回归复现参考快照（目标 $J$ 相对差 $\le 10^{-14}$ ，梯度、压降与状态场逐位一致）、Stokes 与全链二阶泰勒梯度斜率 $\approx 2.00$ 、`testThermalConsistency` 同流场双热算子结果逐位一致（14/14 自动化测试通过）；以 **2 倍直通道压降为上限约束**，清晰化复算目标温升比直通道低 **28.3%**、比最佳手绘通道低 **12.5%**（ANSYS Fluent 2D 共轭传热复核分别为 -28.50% 与 -12.66%）。
 2. **Physics–ML 混合代理与跨条件布局预测**（[`ml/`](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md)、[`src/r3/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/r3)）
    - 基于 MATLAB `pyenv` 进程内调用 PyTorch（CPU）推理，测试覆盖条件 U-Net 闭环代理、NS 初值预测 InitCNN，以及 95 工况（64 训练 + 16 测试 + 15 切片）下 POD+GP 与 8 折 7 通道 U-Net 跨条件布局预测。
-   - 跨条件布局预测将中位求解次数从从头优化的 **$223$ 次** 降至非 ML 64 样本数据库的 **$52.5$ 次**、CNN 热启动的 **$44$ 次**（修复后目标差距 0.078%）。
+   - 跨条件布局预测将测试集 16 工况的中位求解次数从从头优化的 **$223$ 次** 降至非 ML 64 样本数据库的 **$52.5$ 次**、CNN 热启动的 **$44$ 次**（13/16 测试工况修复后中位目标差距 0.078%）。
 3. **全成本–收益审计与失败机理**（[`src/loop/`](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/src/loop/README.md)、[`src/tests/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/tests)）
-   - 将数据生成成本 $C_{\text{data}}$ 、训练成本 $C_{\text{train}}$ 与等效求解折算（ $n_{\text{true}} + r \cdot n_{\text{skip}}$ ）纳入统一审计，给出盈亏平衡条件：
+   - 将数据生成成本 $`C_{\text{data}}`$ 、训练成本 $`C_{\text{train}}`$ 与等效求解折算（ $`n_{\text{true}} + r \cdot n_{\text{skip}}`$ ）纳入统一审计，给出盈亏平衡条件：
 
-$$N^{*} = \frac{C_{\text{data}} + C_{\text{train}}}{\bar{C}_{\text{base}} - \bar{C}_{\text{ML}}}$$
+   $$N^{*} = \frac{C_{\text{data}} + C_{\text{train}}}{\bar{C}_{\text{base}} - \bar{C}_{\text{ML}}}$$
 
-   - 揭示闭环代理失稳机理：过时的压降约束值诱导 MMA 交叉定价买下约束违反，即使引入约束回退（实验 B `0/48`、B′ `0/12` vs 全阶对照 `12/12`）仍无法收口；循环外 CNN 相对 64 样本数据库需 **$2{,}300\text{–}22{,}000$ 次** 新工况才能回本。
+   - 揭示闭环代理失稳的负面机理：闭环内压降估计漂移使 MMA 误判约束可行域并过度消耗体积分数，即使引入约束回退也无法收口（实验 B 为 `0/48` 收敛；实验 B′ 为 `0/12`，全阶对照为 `12/12`）；循环外 CNN 相对 64 样本数据库需 **$2{,}300\text{–}22{,}000$ 次** 新工况才能回本。
 
 ![流道温度场与流速对比](assets/thermofluid_channels.png)
 
@@ -69,16 +74,16 @@ $$N^{*} = \frac{C_{\text{data}} + C_{\text{train}}}{\bar{C}_{\text{base}} - \bar
 
 ---
 
-### 二、 微通道冷板三维共轭传热仿真与多工况文献对标（ANSYS Fluent 2024 R1）
+### 二、 微通道冷板三维共轭传热与多工况文献对标（ANSYS Fluent 2024 R1）
 
-> **与项目一的关联**：项目一聚焦二维常物性拓扑优化与代理模型；本项目是面向**三维真实高热流工程冷板**的商业 CFD 延伸与公开实验对标（两者独立建模，均服务于液冷散热设计）。
+> **与项目一的关系**：项目一聚焦二维常物性流道拓扑优化与 ML 代理；本项目使用 ANSYS Fluent 针对 **Qu & Mudawar（2002）平行直微通道铜冷板对称单元**独立建立 3D 高热流共轭传热（CHT）模型并与公开实验对标（两者同属液冷散热方向，但**几何、方程与求解器完全独立，本项目不验证项目一的拓扑流道**）。
 
-围绕 Qu & Mudawar（2002）单通道对称单元（铜基板–水冷微通道–聚碳酸酯盖板），采用温度相关分段线性水黏度 $\mu(T)$ 与二阶迎风格式，完成高热流三维共轭传热（CHT）网格无关性研究与 **6 工况（ $100/200\ \mathrm{W/cm^2}$ ， $Re = 226\text{–}1454$ ）** 全面复核：
+模型包含铜基板、水冷微通道与聚碳酸酯盖板，采用分段线性温度相关水黏度 $\mu(T)$ 、SIMPLE 耦合及动量/能量二阶迎风格式（压力二阶），完成网格无关性与 **6 工况（ $100/200\ \mathrm{W/cm^2}$ ， $Re = 226\text{–}1454$ ）** 多工况对标：
 
-- **三网格收敛性（ $Re = 890,\ 100\ \mathrm{W/cm^2}$ ）**：111,780 / 252,000 / 550,095 全正交结构化 Hex8 网格下，压降（ $33.35\ \mathrm{kPa}$ ）、水温升（ $10.68\ \mathrm{K}$ ）、芯片底面峰值温升（ $50.55\ \mathrm{K}$ ）与末测点温升（ $42.14\ \mathrm{K}$ ）**全部单调收敛**，Celik（2008）不等比 **$\mathrm{GCI}_{21} \le 0.62$%**（ $\Delta p$ 0.62%、峰值温升 0.44%）；全 6 工况能量净不平衡 $\le 0.000014$% ，出口温升与手算焓流误差 $\le 0.014\ \mathrm{K}$ 。
-- **多工况对标与物理解释**：数字化提取原文 Fig. 4(b) 与 Fig. 7(a)/(b) 实验数据并对比分析：
-  - 低流速 $Re = 226$ （水温升 $42.05\ \mathrm{K}$ ）下，4 个热电偶温升相对实验 **RMS 偏差仅 2.40%**（全部 $\le 4$% ）；随 $Re$ 与热流增加，Fluent 与作者自身数值解呈现一致的系统偏高趋势（8%–20%），已定位至底面空气深槽几何简化与高流速入口/粗糙度换热差异；
-  - 同 $Re$ 下 $200\ \mathrm{W/cm^2}$ 通道压降明显低于 $100\ \mathrm{W/cm^2}$ （水升温后黏度下降），且原文数值总压降相对 Fluent 通道压降的差值（ $+1.25\text{–}+11.37\ \mathrm{kPa}$ ）随 $\rho u_{\mathrm{in}}^2$ 单调放大，定量印证集管进出口突缩/突扩局部损失（Eq. 18–22）。
+- **三网格收敛性（ $Re = 890,\ 100\ \mathrm{W/cm^2}$ ， $r_{32}=1.311,\ r_{21}=1.297$ ）**：在 111,780 / 252,000 / 550,095 全正交结构化 Hex8 网格下，压降（中网格 252,000 下为 $33.35\ \mathrm{kPa}$ ）、水温升（ $10.68\ \mathrm{K}$ ）、加热底面峰值温升（ $50.55\ \mathrm{K}$ ）与末测点 TC4 温升（ $42.14\ \mathrm{K}$ ）**全部单调收敛**；Celik（2008）不等比 **$\mathrm{GCI}_{21} \le 0.62$%**（压降 $0.62$% 、加热底面峰值温升 $0.44$% 、TC4 温升 $0.52$% ）。全 6 工况能量净不平衡 $\le 0.000014$% ，出口水温升与手算焓流误差 $\le 0.015\ \mathrm{K}$ 。
+- **多工况对标与偏差拆解**（数字化提取原文 Fig. 4(b) 与 Fig. 7(a)/(b)）：
+  - **热电偶测温对标与判据**：按自定工程判据（各热电偶温升相对实验偏差 $\le 10$% ），6 工况中仅低流速 $Re = 226$ （水温升 $42.05\ \mathrm{K}$ ）**4 个测点全部达标**（RMS 偏差 **2.40%**，最大单点偏差 $3.99$% ）；其余高 $Re$ / 高热流工况中， $Re = 890$ 达标 `2/4`（RMS $9.78$% ）、`q200_Re442` 达标 `3/4`（RMS $9.78$% ），高流速 `Re=1454`、`Re=864`、`Re=1220` 为 `0/4`（各工况 RMS $9.8$%–$15.7$% ，单点偏差 $+2.9$% 至 $+19.7$% ）。在 $Re = 890$ 下，Fluent 温度曲线与原文作者自身数值解相差 $\le 1.6\ \mathrm{K}$ ，两者均高于实验点；偏差**候选原因（尚未单因素隔离）**包括：黏度处理差异（原文用平均温度定值黏度 vs 本模型局部 $\mu(T)$ ）、底面三条 1.6 mm 空气深槽几何简化及读图/热电偶测量误差（合成约 $\pm 0.5^\circ\mathrm{C}$ ）。
+  - **压降与局部损失量级分析**：相近 $Re$ 下（如 $Re = 864$ vs $890$ ）， $200\ \mathrm{W/cm^2}$ 通道压降（ $25.30\ \mathrm{kPa}$ ）明显低于 $100\ \mathrm{W/cm^2}$ （ $33.35\ \mathrm{kPa}$ ），反映水温升高导致的黏度下降；原文数值总压降相对 Fluent 通道压降的差值在两组热流系列内均随 $Re$ 增大（ $100\ \mathrm{W/cm^2}$ ： $+1.25 / +4.03 / +11.37\ \mathrm{kPa}$ ； $200\ \mathrm{W/cm^2}$ ： $+3.63 / +4.64 / +8.40\ \mathrm{kPa}$ ），其中高 $Re$ 工况（ $Re \ge 864$ ）折算动压头倍数为 $1.0\text{–}1.2$ ，与集管进出口突缩/突扩局部损失（Eq. 18–22）量级一致，而低 $Re$ 偏差较大且 $Re = 226,\ 890$ 工况的通道压降高于实测总压降，仍受黏度模型差异与低压差测量不确定度影响。
 
 ![A1 全 6 工况热电偶线温度对比](assets/coldplate_fig7_all6.png)
 
@@ -86,16 +91,16 @@ $$N^{*} = \frac{C_{\text{data}} + C_{\text{train}}}{\bar{C}_{\text{base}} - \bar
 
 ---
 
-## 主线二：发热端 / 芯片封装与热–结构耦合 FEA
+## 主线二：封装热–力与结构优化（结构与热应力）
 
-### 三、 FCBGA 芯片封装热–力翘曲有限元复现（公开文献复现）
+### 三、 FCBGA 封装热–力翘曲有限元复现（公开文献复现）
 
-> **与主线一的关联**：主线一聚焦液冷散热端（流场与对流换热），本项目聚焦芯片/封装发热端在工艺冷却与工作态下的结构热–力可靠性，与液冷散热共同构成芯片热管理的上下游视角。
+> **与主线一的关系**：主线一聚焦液冷散热端（流体与共轭传热），本项目聚焦芯片封装端在工艺冷却与工作发热下的热–力变形与可靠性，两者从“散热侧”与“封装侧”共同覆盖高功率芯片热管理问题。
 
-针对板级 FCBGA 封装（复现公开文献 Shih et al. 2023），开展有限元建模、多求解器交叉验证与无应力温度标定：
+针对 FCBGA 封装（复现 Shih et al. 2023 **裸封装**阵列区翘曲实验），开展有限元建模、多求解器交叉验证与无应力温度标定：
 
-- **多工具交叉校核**：使用 ANSYS APDL / Workbench 批处理与 COMSOL Multiphysics 手工建模对照，COMSOL 与 APDL 结果保持 **5 位有效数字一致**，APDL 与 Workbench 偏差 -0.07%。
-- **参数标定与敏感性分析**：以文献实测阵列区翘曲 $122\ \mu\text{m}$ 为基准，将有效无应力温度标定至 $T_{\text{eff}} = 81.0^\circ\text{C}$ （文献给定名义值 $150^\circ\text{C}$ 对应 $286.9\ \mu\text{m}$ ），并量化基板面内热膨胀系数（±10% 对应 $T_{\text{eff}} \in [75.8,\ 87.5]^\circ\text{C}$ ）等关键材料参数敏感性。
+- **多工具交叉校核**：使用 ANSYS APDL / Workbench 批处理与 COMSOL Multiphysics 手工建模对照，底面最大向下翘曲及角点 $(19.3,\ 19.3,\ 0)$ 处结果在 COMSOL 与 APDL 间保持 **5 位有效数字一致**，APDL 与 Workbench 偏差 -0.07%。
+- **参数标定与敏感性分析**：以文献实测裸封装球阵列区 P-V 翘曲 $122\ \mu\text{m}$ 为基准，将有效无应力温度标定至 $`T_{\text{eff}} = 81.0^\circ\text{C}`$ （文献名义值 $150^\circ\text{C}$ 在 COMSOL 点 $(19.3,\ 19.3)$ 对应 $286.9\ \mu\text{m}$ ，APDL 为 $286.7\ \mu\text{m}$ ），并量化基板面内热膨胀系数（±10% 对应 $`T_{\text{eff}} \in [75.8,\ 87.5]^\circ\text{C}`$ ）等关键材料参数敏感性。
 - **工作态热–力耦合（H1，COMSOL 手工搭建）**：在 $50\ \text{W}$ 芯片热源与顶面等效对流工况下，芯片结温 $54.16^\circ\text{C}$ 、阵列区翘曲降至 $68.49\ \mu\text{m}$ （较室温 $122.02\ \mu\text{m}$ 降低 **43.9%**）。
 
 ![FCBGA 翘曲云图对比](assets/fcbga_warpage_contours.png)
@@ -106,10 +111,10 @@ $$N^{*} = \frac{C_{\text{data}} + C_{\text{train}}}{\bar{C}_{\text{base}} - \bar
 
 ### 四、 热–结构耦合拓扑优化（温度梯度下热致变形控制）
 
-> **定位**：针对温度梯度诱发结构热致变形这一核心痛点，从拓扑优化与精确伴随层面提供结构设计方法验证。
+> **定位**：毕设第 8 章配套二维验证专题（复现 Ooms 等 2023，独立于项目三的 FCBGA 几何），从拓扑优化与精确伴随层面研究温度梯度下的热致变形抑制。
 
-- 在稳态传热 + 线弹性顺序耦合框架下推导伴随灵敏度，复现 Ooms 等（2023）算例（误差约 $10^{-10}$ ），于结构刚度损失不超过 10% 的约束下抑制温度梯度引起的热致变形。
-- 滤波后平方位移目标降低 **28.3%**，二值化清晰化复算后降低 **19.0%**（**RMS 热位移降低 15.3%**）；MMA 对偶子问题改用投影牛顿法求解提速 **4.8 倍**。
+- 在稳态传热 + 线弹性顺序耦合框架下推导伴随灵敏度，同设计状态复现 Ooms 等（2023）算例的位移/柔度误差约 $10^{-10}$ （解析灵敏度与参考对照约 $10^{-8}$ ），在结构柔度不超过纯力学基线 1.10 倍（C2 工况 1.05 倍）的约束下抑制温度梯度引起的热致变形。
+- 滤波后平方位移目标降低 **28.3%**，二值化清晰化复算后降低 **19.0%**（**RMS 热位移降低 15.3%**）；MMA 对偶子问题改用投影牛顿法后，完整 80×40、60 步优化总墙钟时间提速约 **4.8–5.0 倍**。
 
 ---
 
@@ -117,4 +122,4 @@ $$N^{*} = \frac{C_{\text{data}} + C_{\text{train}}}{\bar{C}_{\text{base}} - \bar
 
 - **仿真与建模**：ANSYS（Fluent / Mechanical / APDL / Workbench）、COMSOL Multiphysics、MATLAB（有限元与离散伴随）、SolidWorks / UG NX / AutoCAD
 - **编程与科学计算**：Python（PyTorch、NumPy、SciPy、Matplotlib、Fluent/Workbench 批处理自动化）、Git / Linux 工作流
-- **工程与现场实践**：2 年中芯国际刻蚀设备工程师（Mattson A2 / LAM / KLA 装机验收、Chiller 与冷却水路排故、真空/RF/MFC 硬件维护、SPC / DOE 根因闭环）
+- **工程与现场实践**：2 年中芯国际（深圳）刻蚀设备工程师（Mattson A2 / LAM / KLA 装机验收、Chiller 与冷却水路检修与改良、真空/RF/MFC 硬件维护、SPC / DOE 根因闭环）
