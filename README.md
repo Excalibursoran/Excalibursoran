@@ -73,18 +73,9 @@ flowchart LR
 
    - 揭示闭环代理失稳机理：闭环内压降估计漂移使 MMA 误判约束可行域并过度消耗体积分数，引入约束回退后仍无法收口（实验 B 为 `0/48` 收敛；实验 B′ 为 `0/12`，全阶对照为 `12/12`）；循环外 CNN 相对 64 样本数据库需 **$2{,}300\text{–}22{,}000$ 次** 新工况回本。
 
-<table>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/thermofluid_channels.png" width="100%" alt="流道温度场与流速对比" /><br/>
-      <sub>流道温度场与流速对比</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/thermofluid_learning_cost.png" width="100%" alt="布局预测与全成本回本曲线" /><br/>
-      <sub>布局预测与全成本回本曲线</sub>
-    </td>
-  </tr>
-</table>
+![流道温度场与流速对比](assets/thermofluid_channels.png)
+
+![布局预测与全成本回本曲线](assets/thermofluid_learning_cost.png)
 
 ---
 
@@ -97,28 +88,13 @@ flowchart LR
   - **热电偶测温对标**：按单点温升偏差 $\le 10$% 判据，低流速 $Re = 226$ （水温升 $42.05\ \mathrm{K}$ ）**4 个测点全部通过**（RMS 偏差 **2.40%**，最大单点偏差 3.99%）；随流速与热流升高，各工况偏差增大（ $Re = 890$ 通过 `2/4`，RMS 9.78%；`q200_Re442` 通过 `3/4`，RMS 9.78%；高流速 `Re=1454`、`Re=864`、`Re=1220` 为 `0/4`，0/4 三工况 RMS 14.0%–15.7%，含 $Re=890$ 在内的未全达标工况单点偏差 +2.9% 至 +19.7%）。在 $Re = 890$ 下，Fluent 温度曲线与原文作者数值解相差 $\le 1.6\ \mathrm{K}$ ，两者均高于实验值。偏差候选来源包括黏度处理差异（原文按平均温度取定值 vs 本模型局部 $\mu(T)$ ）、底面三条 1.6 mm 空气深槽几何简化及读图/热电偶测量误差（合成约 $\pm 0.5^\circ\mathrm{C}$ ）。
   - **压降与局部损失量级**：相近 $Re$ 下（ $864$ vs $890$ ）， $200\ \mathrm{W/cm^2}$ 通道压降（ $25.30\ \mathrm{kPa}$ ）低于 $100\ \mathrm{W/cm^2}$ （ $33.35\ \mathrm{kPa}$ ），体现水温升高带来的黏度下降；原文数值总压降与 Fluent 通道压降之差在各自热流系列内随 $Re$ 递增（ $100\ \mathrm{W/cm^2}$ ： $+1.25 / +4.03 / +11.37\ \mathrm{kPa}$ ； $200\ \mathrm{W/cm^2}$ ： $+3.63 / +4.64 / +8.40\ \mathrm{kPa}$ ），其中高 $Re$ 工况（ $Re \ge 864$ ）折算动压头倍数为 $1.0\text{–}1.2$ ，与集管进出口突缩/突扩局部损失（Eq. 18–22）量级一致；低 $Re$ 下 $Re = 226,\ 890$ 的通道压降高于实测总压降，受黏度模型差异与低压差测量不确定度影响。
 
-<table>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/coldplate_fig7_all6.png" width="100%" alt="冷板全 6 工况热电偶线温度对比" /><br/>
-      <sub>冷板全 6 工况热电偶线温度对比</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/coldplate_fig4_dp_vs_re.png" width="100%" alt="冷板通道压降与 Fig. 4b 总压降对比（a）及动压头归一化局部损失系数 Keff（b）" /><br/>
-      <sub>冷板通道压降与 Fig. 4b 总压降对比（a）及动压头归一化局部损失系数 Keff（b）</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/coldplate_3d_midplane_outlet.png" width="100%" alt="冷板中截面温度/速度发展与出口速度/温度边界层三维切片（出口截面非等比例显示）" /><br/>
-      <sub>冷板中截面温度/速度发展与出口边界层三维切片（出口截面非等比例）</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/coldplate_100_vs_200_contours.png" width="100%" alt="100 W/cm² · Re 890 vs 200 W/cm² · Re 442 截面温度场对比" /><br/>
-      <sub>100 W/cm² · Re 890 vs 200 W/cm² · Re 442 截面温度场对比</sub>
-    </td>
-  </tr>
-</table>
+![冷板全 6 工况热电偶线温度对比](assets/coldplate_fig7_all6.png)
+
+![冷板通道压降与 Fig. 4b 总压降对比（a）及动压头归一化局部损失系数 Keff（b）](assets/coldplate_fig4_dp_vs_re.png)
+
+![冷板中截面温度/速度发展与出口速度/温度边界层三维切片（出口截面非等比例显示）](assets/coldplate_3d_midplane_outlet.png)
+
+![100 W/cm² · Re 890 vs 200 W/cm² · Re 442 截面温度场对比](assets/coldplate_100_vs_200_contours.png)
 
 ---
 
@@ -132,18 +108,9 @@ flowchart LR
 - **参数标定与敏感性分析**：以文献实测裸封装球阵列区 P-V 翘曲 $122\ \mu\text{m}$ 为基准，将有效无应力温度标定至 $`T_{\text{eff}} = 81.0^\circ\text{C}`$ （文献名义值 $150^\circ\text{C}$ 在 COMSOL 点 $(19.3,\ 19.3)$ 对应 $286.9\ \mu\text{m}$ ，APDL 为 $286.7\ \mu\text{m}$ ），并量化基板面内热膨胀系数（±10% 对应 $`T_{\text{eff}} \in [75.8,\ 87.5]^\circ\text{C}`$ ）的敏感性。
 - **工作态热–力耦合（COMSOL 建模）**：在 $50\ \text{W}$ 芯片热源与顶面等效对流工况下，芯片结温 $54.16^\circ\text{C}$ 、阵列区翘曲降至 $68.49\ \mu\text{m}$ （较室温 $122.02\ \mu\text{m}$ 降低 **43.9%**）。
 
-<table>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/fcbga_warpage_contours.png" width="100%" alt="FCBGA 翘曲云图对比" /><br/>
-      <sub>FCBGA 翘曲云图对比</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/fcbga_calibration.png" width="100%" alt="FCBGA 标定与敏感性" /><br/>
-      <sub>FCBGA 标定与敏感性</sub>
-    </td>
-  </tr>
-</table>
+![FCBGA 翘曲云图对比](assets/fcbga_warpage_contours.png)
+
+![FCBGA 标定与敏感性](assets/fcbga_calibration.png)
 
 ---
 
@@ -157,24 +124,11 @@ flowchart LR
 - **网格敏感性与理论校核（V1 基线）**：在 15,854 / 37,234 / 83,791（SOLID187 二阶四面体）三套网格下，三阶频率 $`f_3`$（ $0.15$% ）与谐响应峰值 $`|U_z|`$（ $\le 0.28$% ）收敛， $`f_1/f_2`$ 中到细差异分别为 $1.30$%（ $140.01 \to 138.21\ \mathrm{Hz}$ ）与 $1.06$%（ $190.87 \to 188.87\ \mathrm{Hz}$ ）；静变形（ $13.5$% ）与局部梁应力（ $13.3$% ）受螺栓接触区网格影响，随网格加密仍在变化。等效长度 $0.565\text{–}0.587\ \mathrm{m}$ 的 Rayleigh 悬臂解析解（基频 $182.5\text{–}193.3\ \mathrm{Hz}$ ，端部静挠度 $0.322\ \mathrm{mm}$ ）与螺栓多体 FEM（ $138.21\ \mathrm{Hz}$ ，端部 `Tip_Uz` $0.790\ \mathrm{mm}$ 、全模型最大变形 $0.8469\ \mathrm{mm}$ ；开窗截面名义弯曲应力 $4.26\ \mathrm{MPa}$ 对应局部峰值 $32.13\ \mathrm{MPa}$ ）之差源于法兰螺栓连接柔性与远端镂空窗口。在 V1 中网格下由归一化柔度（ $`|U|/(m_e r \omega^2)`$ ）半功率带宽（-3 dB）反算阻尼比 $`\zeta_{\mathrm{est}} = 0.0206 / 0.0509`$ 与输入一致（振幅比 $2.50\times$ ），确认后处理自洽性。
 - **V1 → V2 移频避振改型闭环**：通过加厚悬臂壁厚（ $8 \to 11\ \mathrm{mm}$ ）、增设内隔板（ $1 \to 2$ 道）、加长加高根部三角加强筋（长 $75 \to 175\ \mathrm{mm}$ 、高 $28 \to 50\ \mathrm{mm}$ 、厚 $8 \to 12\ \mathrm{mm}$ ）并增设侧向筋，使细网格下 $`f_1`$ 提升至 $166.52\ \mathrm{Hz}$ （**+20.5%**）、 $`f_2`$ 提升至 $235.95\ \mathrm{Hz}$ （**+24.9%**）、 $`f_3`$ 提升至 $697.49\ \mathrm{Hz}$ （**+16.5%**）；全模型最大静变形在细网格下由 $0.8469$ 降至 $0.6011\ \mathrm{mm}$ （**-29.0%**；端部 `Tip_Uz` $0.790 \to 0.578\ \mathrm{mm}$ ， **-26.9%**；中网格静变形降幅为 $10.5$% ）。假设工作频率位于 V1 共振带（ $138.2\ \mathrm{Hz}$ / $598.6\ \mathrm{Hz}$ ），移频避振使 V2 在该频点处的端部动位移 $`|U_z|`$ 分别降低 **90.5%**（ $4.869 \to 0.460\ \mathrm{mm}$ ）与 **87.1%**（ $10.408 \to 1.346\ \mathrm{mm}$ ；V2 自身一阶与三阶共振峰分别为 $4.636\ \mathrm{mm}$ 与 $9.489\ \mathrm{mm}$ ）。接触区全局等效应力随网格发散（V2 细网格达 $2.16\ \mathrm{GPa}$ 数值奇异），V2 加强筋尖端与法兰过渡处存在局部尖角应力集中（梁段静力峰值由 V1 的 $32.13\ \mathrm{MPa}$ 升至 V2 的 $204.89 \to 226.97\ \mathrm{MPa}$ ），后续工程定型需引入过渡倒圆与局部精细化校核。
 
-<table>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/equip_2a1_convergence_modal.png" width="100%" alt="三网格收敛与 V1/V2 模态频率提升对比" /><br/>
-      <sub>三网格收敛与 V1/V2 模态频率提升对比</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/equip_2a1_frf_v1_vs_v2.png" width="100%" alt="V1 vs V2 谐响应扫频 FRF 与移频避振对比曲线" /><br/>
-      <sub>V1 vs V2 谐响应扫频 FRF 与移频避振对比曲线</sub>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center" valign="top">
-      <img src="assets/equip_2a1_3d_panel.png" width="68%" alt="V1/V2 一阶振型（a/b）与开窗梁段静力等效应力（c/d）" /><br/>
-      <sub>V1/V2 一阶振型（a/b）与开窗梁段静力等效应力（c/d）（Z 向为重力与载荷方向；振型已质量归一化；c/d 避开螺栓奇异区）</sub>
-    </td>
-  </tr>
-</table>
+![V1/V2 一阶振型（a/b）与开窗梁段静力等效应力（c/d）（Z 向为重力与载荷方向；振型已质量归一化；c/d 为避开螺栓奇异区后的悬臂梁段局部云图）](assets/equip_2a1_3d_panel.png)
+
+![三网格收敛与 V1/V2 模态频率提升对比](assets/equip_2a1_convergence_modal.png)
+
+![V1 vs V2 谐响应扫频 FRF 与移频避振对比曲线](assets/equip_2a1_frf_v1_vs_v2.png)
 
 ---
 
@@ -185,10 +139,7 @@ flowchart LR
 - 同设计状态复现 Ooms 等（2023）算例的位移/柔度误差约 $10^{-10}$ （解析灵敏度与参考对照约 $10^{-8}$ ），在结构柔度不超过纯力学基线 1.10 倍（C2 工况 1.05 倍）的约束下抑制温度梯度引起的热致变形。
 - 滤波后平方位移目标降低 **28.3%**，二值化清晰化复算后降低 **19.0%**（**RMS 热位移降低 15.3%**）；MMA 对偶子问题改用投影牛顿法后，完整 80×40、60 步优化总墙钟时间提速约 **4.8–5.0 倍**。
 
-<p align="center">
-  <img src="assets/thermoelastic_topology_fields.png" width="76%" alt="热–结构耦合拓扑构型、温度与热位移场及 MMA 收敛历程" /><br/>
-  <sub>热–结构耦合拓扑构型、温度与热位移场及 MMA 收敛历程</sub>
-</p>
+![热–结构耦合拓扑构型、温度与热位移场及 MMA 收敛历程](assets/thermoelastic_topology_fields.png)
 
 ---
 
