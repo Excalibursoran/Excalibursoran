@@ -16,38 +16,37 @@
 
 This portfolio centers on **electronics thermal management, package thermal–mechanical reliability, and precision equipment structural dynamics**, organized into two independent engineering tracks:
 
-```mermaid
-flowchart LR
-    Root["Electronics Thermal · Packaging FEA · Equipment Structural Dynamics"]
-
-    subgraph Cooling["Track 1: Liquid Cooling Side (Flow & Conjugate Heat Transfer)"]
-        direction TB
-        P1["Project 1: 2D Thermofluid TO & Full-Cost ML Audit<br/>MATLAB FEM/Adjoint · PyTorch · 2D Fluent Check<br/>Repo: thermofluid-forced-to"]
-        P2["Project 2: 3D Microchannel Cold-Plate CHT Benchmarking<br/>ANSYS Fluent 2024 R1 · 100/200 W/cm² · 6 Cases<br/>Qu & Mudawar (2002) Straight-Channel Unit Cell"]
-        P1 -. "Shared cooling domain · independent models" .- P2
-    end
-
-    subgraph Struct["Track 2: Structural Dynamics & Packaging FEA (Modal · FRF · Warpage)"]
-        direction TB
-        P3["Project 3: FCBGA Package Thermal-Mechanical Warpage FEA<br/>ANSYS APDL/WB + COMSOL · 50 W Operational Coupling<br/>Shih et al. (2023) Bare-Package Calibration"]
-        P4["Project 4: Precision Equipment Cantilever Dynamics & Redesign<br/>SpaceClaim + ANSYS Mechanical · Bolt Pretension · Modal/FRF<br/>Repo: equip-cantilever-dynamics"]
-        P5["Project 5: Thermoelastic Topology Optimisation<br/>Sequential Thermal-Elastic Adjoint · Projected Newton MMA<br/>Thesis Ch. 8 Study (Ooms et al. 2023)"]
-        P3 -. "Shared thermal-deformation theme · independent models" .- P5
-    end
-
-    Root --> Cooling
-    Root --> Struct
-```
-
-### Quick Navigation & Evidence Status
-
-| Engineering Track | Project & Scope | Core Tools & Methods | Role & Evidence | Direct Links |
-|---|---|---|---|---|
-| **Track 1: Liquid Cooling** | **1. Forced-Convection TO & Full-Cost ML Audit** | MATLAB (FEM / adjoints / MMA), PyTorch, 2D Fluent check | Solver & Physics–ML cost audit (public code & 14 tests) | [`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to) · [ML Pipeline](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md) · [Details](#1-forced-convection-topology-optimisation-and-full-cost-ml-audit) |
-| **Track 1: Liquid Cooling** | **2. 3D Microchannel Cold-Plate CHT & Benchmarking** | ANSYS Fluent 2024 R1 (3D CHT, μ(T), 3-grid GCI) | 3D high-flux straight-channel CFD benchmarking (figures & local logs) | [Details](#2-3d-microchannel-cold-plate-cht-and-multi-case-benchmarking-ansys-fluent-2024-r1) |
-| **Track 2: Structure & Packaging** | **3. FCBGA Package Thermal–Mechanical Warpage FEA** | ANSYS APDL / Workbench (batch) + COMSOL (manual) | Bare-package warpage calibration & operational coupling (figures & reports) | [Details](#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction) |
-| **Track 2: Structural Dynamics** | **4. Equipment Cantilever Dynamics & Detuning Redesign** | SpaceClaim + ANSYS Mechanical (friction contact, modal, FRF) | Multi-body static-modal-harmonic redesign loop (open-source scripts, CAD & FRFs) | [`equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics) · [Details](#4-precision-equipment-cantilever-dynamics-and-detuning-redesign-spaceclaim--ansys-mechanical) |
-| **Track 2: Structure & Packaging** | **5. Thermoelastic Topology Optimisation** | Sequential thermal–elastic adjoints, projected Newton MMA | Thesis Ch. 8 2D validation study (figures & metrics) | [Details](#5-thermoelastic-topology-optimisation) |
+<table>
+  <tr>
+    <th width="50%" align="left">Track 1: Liquid Cooling Side (Flow · CHT · Physics–ML)</th>
+    <th width="50%" align="left">Track 2: Structural Dynamics & Packaging FEA (Modal · FRF · Warpage)</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <p><b>1. <a href="#1-forced-convection-topology-optimisation-and-full-cost-ml-audit">Forced-Convection TO & Full-Cost ML Audit</a></b><br/>
+      <code>MATLAB FEM/Adjoint</code> · <code>PyTorch</code> · <code>2D Fluent</code><br/>
+      Fluent check <b>-28.50%</b> · R3 warm start 223→44 solves · 14/14 tests<br/>
+      Repo: <a href="https://github.com/Excalibursoran/thermofluid-forced-to">thermofluid-forced-to</a> · <a href="https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md">ML Pipeline</a> · <a href="#1-forced-convection-topology-optimisation-and-full-cost-ml-audit">Details</a></p>
+      <p><b>2. <a href="#2-3d-microchannel-cold-plate-cht-and-multi-case-benchmarking-ansys-fluent-2024-r1">3D Microchannel Cold-Plate CHT & Benchmarking</a></b><br/>
+      <code>ANSYS Fluent 2024 R1</code> · <code>μ(T)</code> · <code>3-Grid GCI</code><br/>
+      GCI<sub>21</sub> ≤ 0.62% · 6 operating points · Re 226 RMS 2.40% · <a href="#2-3d-microchannel-cold-plate-cht-and-multi-case-benchmarking-ansys-fluent-2024-r1">Details</a></p>
+      <sub><i>Scope boundary: Projects 1 and 2 share the liquid-cooling domain but use independent models (Project 2 does not test Project 1 layouts).</i></sub>
+    </td>
+    <td valign="top">
+      <p><b>3. <a href="#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction">FCBGA Package Thermal–Mechanical Warpage FEA</a></b><br/>
+      <code>ANSYS APDL/WB</code> · <code>COMSOL</code> · <code>50 W Operational Coupling</code><br/>
+      5-sig-fig solver parity · T<sub>eff</sub> = 81.0 °C · warpage -43.9% · <a href="#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction">Details</a></p>
+      <p><b>4. <a href="#4-precision-equipment-cantilever-dynamics-and-detuning-redesign-spaceclaim--ansys-mechanical">Equipment Cantilever Dynamics & Detuning Redesign</a></b><br/>
+      <code>SpaceClaim</code> · <code>ANSYS Mechanical</code> · <code>Friction/Modal/FRF</code><br/>
+      V1→V2 f<sub>1</sub> shift <b>+20.5%</b> · -90.5% at V1 resonance (V2 peak -4.8%)<br/>
+      Repo: <a href="https://github.com/Excalibursoran/equip-cantilever-dynamics">equip-cantilever-dynamics</a> · <a href="#4-precision-equipment-cantilever-dynamics-and-detuning-redesign-spaceclaim--ansys-mechanical">Details</a></p>
+      <p><b>5. <a href="#5-thermoelastic-topology-optimisation">Thermoelastic Topology Optimisation (Thesis Ch. 8)</a></b><br/>
+      <code>MATLAB Sequential Adjoint</code> · <code>Projected Newton MMA</code><br/>
+      Ooms (2023) match to 10<sup>-10</sup> · D<sub>th</sub> <b>-28.3%</b> · MMA 4.8–5.0× faster · <a href="#5-thermoelastic-topology-optimisation">Details</a></p>
+      <sub><i>Scope boundary: Track 2 projects target distinct length scales and loading regimes with independent models.</i></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 

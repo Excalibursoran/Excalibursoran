@@ -13,40 +13,39 @@
 - **封装热–力 FEA 交叉校核**：复现 FCBGA 裸封装翘曲实验，APDL / Workbench / COMSOL 交叉一致至 5 位有效数字，标定有效无应力温度至 **81.0 °C** 并完成 50 W 工作态耦合分析。
 - **设备结构动力学与抗共振改型**：在 SpaceClaim + ANSYS Mechanical 中建立 9 体螺栓法兰箱型悬臂装配，完成摩擦接触+预紧静力 $\to$ 预应力模态 $\to$ 伺服不平衡谐响应 $\to$ V2 加筋改型闭环，实现移频避振（ $`f_1`$ **+20.5%**；V1 共振频点处动位移 **-90.5% / -87.1%**，V2 自身一阶峰值 **-4.8%**；[`equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics)）。
 
-本作品集围绕**电子器件热管理、封装热–力可靠性与精密设备结构动力学**展开，分为液冷散热与结构/封装仿真两条工程主线：
+本作品集围绕**电子器件热管理、封装热–力可靠性与精密设备结构动力学**展开，分为两条各自独立的工程主线：
 
-```mermaid
-flowchart LR
-    Root["电子热管理 · 封装热-力 · 设备结构动力学作品集"]
-
-    subgraph Cooling["主线一：液冷散热端（流场与共轭传热）"]
-        direction TB
-        P1["项目一：2D 流热耦合拓扑优化与全成本评估<br/>MATLAB FEM/伴随 · PyTorch · 2D Fluent 复核<br/>开源仓库: thermofluid-forced-to"]
-        P2["项目二：3D 微通道冷板共轭传热与多工况对标<br/>ANSYS Fluent 2024 R1 · 100/200 W/cm² · 6 工况<br/>Qu & Mudawar (2002) 直微通道单元"]
-        P1 -. "同属液冷散热 · 各自独立建模" .- P2
-    end
-
-    subgraph Struct["主线二：结构动力学与封装热-力 FEA（模态 · FRF · 翘曲）"]
-        direction TB
-        P3["项目三：FCBGA 封装热-力翘曲有限元复现<br/>ANSYS APDL/WB + COMSOL · 50 W 工作态耦合<br/>Shih et al. (2023) 裸封装翘曲标定"]
-        P4["项目四：精密设备悬臂结构动力学与抗共振改型<br/>SpaceClaim + ANSYS Mechanical · 螺栓预紧 · 模态/FRF<br/>开源仓库: equip-cantilever-dynamics"]
-        P5["项目五：热-结构耦合拓扑优化<br/>顺序热-力伴随 · 投影牛顿 MMA · 毕设第 8 章配套<br/>Ooms et al. (2023) 二维算例验证"]
-        P3 -. "同属热致变形主题 · 各自独立建模" .- P5
-    end
-
-    Root --> Cooling
-    Root --> Struct
-```
-
-### 快速导航与证据状态
-
-| 工程主线 | 项目与核心内容 | 工具与方法 | 定位与证据 | 入口 |
-|---|---|---|---|---|
-| **主线一：液冷散热** | **一、流热耦合冷却流道拓扑优化与全成本评估** | MATLAB（FEM / 离散伴随 / MMA）、PyTorch、2D Fluent 复核 | 底层求解器与 Physics–ML 成本审计（开源代码与 14 项测试） | [`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to) · [ML 管线](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md) · [详情](#一-流热耦合冷却流道拓扑优化与全成本评估开源旗舰仓库) |
-| **主线一：液冷散热** | **二、微通道冷板三维共轭传热与多工况对标** | ANSYS Fluent 2024 R1（3D CHT、μ(T)、三网格 GCI） | 3D 高热流直微通道商业 CFD 基准对标（本页图件与本地日志） | [详情](#二-微通道冷板三维共轭传热与多工况文献对标ansys-fluent-2024-r1) |
-| **主线二：结构与封装** | **三、FCBGA 封装热–力翘曲有限元复现** | ANSYS APDL / Workbench（批处理）+ COMSOL（手工建模） | 芯片封装端热–力标定与工作态耦合（本页图件与本地报告） | [详情](#三-fcbga-封装热力翘曲有限元复现公开文献复现) |
-| **主线二：结构动力学** | **四、精密设备悬臂结构动力学与抗共振改型** | SpaceClaim + ANSYS Mechanical（摩擦接触、预应力模态、FRF） | 精密设备多体静力–模态–谐响应–改型闭环（开源脚本、CAD 与 FRF 数据） | [`equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics) · [详情](#四-精密设备悬臂结构动力学与抗共振改型spaceclaim--ansys-mechanical) |
-| **主线二：结构与封装** | **五、热–结构耦合拓扑优化** | 顺序传热–线弹性伴随、投影牛顿法 MMA | 毕设第 8 章二维方法验证专题（本页图件与核心指标） | [详情](#五-热结构耦合拓扑优化温度梯度下热致变形控制) |
+<table>
+  <tr>
+    <th width="50%" align="left">主线一：液冷散热端（流场 · 共轭传热 · Physics–ML）</th>
+    <th width="50%" align="left">主线二：结构动力学与封装热–力 FEA（模态 · FRF · 翘曲）</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <p><b>一、<a href="#一-流热耦合冷却流道拓扑优化与全成本评估开源旗舰仓库">2D 流热耦合拓扑优化与全成本审计</a></b><br/>
+      <code>MATLAB FEM/离散伴随</code> · <code>PyTorch</code> · <code>2D Fluent</code><br/>
+      Fluent 复核温升 <b>-28.50%</b> · R3 热启动 223→44 次 · 14 项全测<br/>
+      仓库：<a href="https://github.com/Excalibursoran/thermofluid-forced-to">thermofluid-forced-to</a> · <a href="https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md">ML 管线</a> · <a href="#一-流热耦合冷却流道拓扑优化与全成本评估开源旗舰仓库">详情</a></p>
+      <p><b>二、<a href="#二-微通道冷板三维共轭传热与多工况文献对标ansys-fluent-2024-r1">3D 微通道冷板 CHT 与多工况对标</a></b><br/>
+      <code>ANSYS Fluent 2024 R1</code> · <code>μ(T)</code> · <code>三网格 GCI</code><br/>
+      GCI<sub>21</sub> ≤ 0.62% · 6 工况对标 · Re 226 RMS 2.40% · <a href="#二-微通道冷板三维共轭传热与多工况文献对标ansys-fluent-2024-r1">详情</a></p>
+      <sub><i>边界说明：项目一与项目二同属液冷散热方向，各自独立建模（项目二未采用项目一的拓扑流道）。</i></sub>
+    </td>
+    <td valign="top">
+      <p><b>三、<a href="#三-fcbga-封装热力翘曲有限元复现公开文献复现">FCBGA 封装热–力翘曲有限元复现</a></b><br/>
+      <code>ANSYS APDL/WB</code> · <code>COMSOL</code> · <code>50 W 工作态耦合</code><br/>
+      多求解器 5 位有效数字一致 · T<sub>eff</sub> = 81.0 °C · 翘曲降 43.9% · <a href="#三-fcbga-封装热力翘曲有限元复现公开文献复现">详情</a></p>
+      <p><b>四、<a href="#四-精密设备悬臂结构动力学与抗共振改型spaceclaim--ansys-mechanical">精密设备悬臂结构动力学与抗共振改型</a></b><br/>
+      <code>SpaceClaim</code> · <code>ANSYS Mechanical</code> · <code>摩擦接触/模态/FRF</code><br/>
+      V1→V2 移频 f<sub>1</sub> <b>+20.5%</b> · V1 共振点动位移 -90.5%（V2 峰 -4.8%）<br/>
+      仓库：<a href="https://github.com/Excalibursoran/equip-cantilever-dynamics">equip-cantilever-dynamics</a> · <a href="#四-精密设备悬臂结构动力学与抗共振改型spaceclaim--ansys-mechanical">详情</a></p>
+      <p><b>五、<a href="#五-热结构耦合拓扑优化温度梯度下热致变形控制">热–结构耦合拓扑优化（二维方法验证）</a></b><br/>
+      <code>MATLAB 顺序热–力伴随</code> · <code>投影牛顿 MMA</code><br/>
+      复现 Ooms (2023) 至 10<sup>-10</sup> · D<sub>th</sub> <b>-28.3%</b> · MMA 提速 4.8–5.0× · <a href="#五-热结构耦合拓扑优化温度梯度下热致变形控制">详情</a></p>
+      <sub><i>边界说明：主线内各项目聚焦不同结构尺度与载荷场景，各自独立建模。</i></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
