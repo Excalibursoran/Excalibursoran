@@ -1,23 +1,24 @@
-# Yu Rong (肜誉) · Thermofluid CFD · Electronics Thermal–Mechanical FEA · Physics–ML Portfolio
+# Yu Rong (肜誉) · Thermofluid CFD · Structural Dynamics & Packaging FEA · Physics–ML Portfolio
 
 > M.Eng in Mechanical Engineering (Computational Mechanics), The University of Sydney (Dec 2026)  
 > 2 Years Semiconductor Etch Equipment Engineer, SMIC Shenzhen (2022.08–2024.07)  
-> Focus Areas: **CAE Structural & Thermal–Fluid Simulation · Cooling Systems & Thermofluid CFD · Semiconductor / Precision Equipment Engineering** (Contact details available in resume PDF)  
+> Focus Areas: **CAE Structural Dynamics & Thermo-Structural FEA · Liquid Cooling & Thermofluid CFD · Semiconductor / Precision Equipment R&D** (Contact details available in resume PDF)  
 > [中文主页 (Chinese Overview)](README.md) · [Flagship Repo `thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)
 
 ---
 
 ## Highlights & Portfolio Architecture
 
-- **Custom Solver & Physics–ML Audit**: Built a 2D thermofluid FEM and exact discrete adjoint solver in MATLAB (Fluent check: **-28.50%** objective temperature rise) with a full-cost break-even audit of PyTorch surrogates ([`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)).
-- **3D Cold-Plate CFD & Benchmarking**: Completed 3-grid convergence (**GCI ≤ 0.62%**) and 6-case literature benchmarking in ANSYS Fluent 2024 R1 for a copper microchannel cold plate.
+- **Custom Solver & Physics–ML Audit**: Built a 2D thermofluid FEM and exact discrete adjoint solver in MATLAB (2D Fluent check: **-28.50%** objective temperature rise) with a full-cost break-even audit of PyTorch surrogates ([`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)).
+- **3D Cold-Plate CFD & Benchmarking**: Completed 3-grid convergence (**GCI ≤ 0.62%**), 6-case literature benchmarking, and 3D thermal/velocity slice diagnostics in ANSYS Fluent 2024 R1 for a copper microchannel cold plate.
 - **Package Thermal–Mechanical FEA**: Reproduced FCBGA bare-package warpage across APDL, Workbench, and COMSOL (5-sig-fig agreement), calibrated effective stress-free temperature to **81.0 °C**, and analyzed 50 W operational coupling.
+- **Equipment Structural Dynamics & Redesign**: Built a parametric 9-body bolted box-cantilever assembly in SpaceClaim + ANSYS Mechanical (`Static → Pre-Stressed Modal → Harmonic FRF`), validating V2 stiffening redesign (**+20.5%** $`f_1`$, **-90.5% / -87.1%** resonant attenuation).
 
-This portfolio centers on **high-power electronics thermal management and package thermal–mechanical reliability**, organized into two independent engineering tracks with distinct geometries and solvers (only Project 1 has a standalone code repository; all other benchmarks are summarized here with figures and local verification records):
+This portfolio centers on **electronics thermal management, package thermal–mechanical reliability, and precision equipment structural dynamics**, organized into two independent engineering tracks with distinct geometries and solvers (only Project 1 has a standalone code repository; all other benchmarks are summarized here with figures and local verification records):
 
 ```mermaid
 flowchart LR
-    Root["High-Power Electronics Thermal Management & Reliability"]
+    Root["Electronics Thermal · Packaging FEA · Equipment Structural Dynamics"]
 
     subgraph Cooling["Track 1: Liquid Cooling Side (Flow & Conjugate Heat Transfer)"]
         direction TB
@@ -26,15 +27,16 @@ flowchart LR
         P1 -. "Shared cooling domain · independent geometry & equations (P2 does not validate P1)" .- P2
     end
 
-    subgraph Packaging["Track 2: Packaging & Thermo-Structural FEA (Structure & Thermal Stress)"]
+    subgraph Struct["Track 2: Structural Dynamics & Packaging FEA (Modal · FRF · Warpage)"]
         direction TB
         P3["Project 3: FCBGA Package Thermal-Mechanical Warpage FEA<br/>ANSYS APDL/WB + COMSOL · 50 W Operational Coupling<br/>Shih et al. (2023) Bare-Package Reproduction & Calibration"]
-        P4["Project 4: Thermoelastic Topology Optimisation (Method Validation)<br/>Sequential Thermal-Elastic Adjoint · Projected Newton MMA<br/>Thesis Ch. 8 Companion Study (Ooms et al. 2023)"]
-        P3 -. "Shared thermal-deformation theme · independent geometry & loads" .- P4
+        P4["Project 4: Precision Equipment Cantilever Dynamics & Redesign<br/>SpaceClaim + ANSYS Mechanical · Bolt Pretension · Modal/FRF<br/>V1→V2 Redesign Loop (f1 +20.5%, -90.5% Resonance Drop)"]
+        P5["Project 5: Thermoelastic Topology Optimisation (Method Validation)<br/>Sequential Thermal-Elastic Adjoint · Projected Newton MMA<br/>Thesis Ch. 8 Companion Study (Ooms et al. 2023)"]
+        P3 -. "Shared thermal-deformation theme · independent geometry & loads" .- P5
     end
 
     Root --> Cooling
-    Root --> Packaging
+    Root --> Struct
 ```
 
 ### Quick Navigation & Evidence Status
@@ -43,8 +45,9 @@ flowchart LR
 |---|---|---|---|---|
 | **Track 1: Liquid Cooling** | **1. Forced-Convection TO & Full-Cost ML Audit** | MATLAB (FEM / adjoints / MMA), PyTorch, 2D Fluent check | Algorithm & Physics–ML foundation; **public code & 14 tests** | [`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to) · [ML Pipeline](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md) · [Details](#1-forced-convection-topology-optimisation-and-full-cost-ml-audit) |
 | **Track 1: Liquid Cooling** | **2. 3D Microchannel Cold-Plate CHT & Benchmarking** | ANSYS Fluent 2024 R1 (3D CHT, μ(T), 3-grid GCI) | Commercial-CFD 3D benchmarking (independent of P1 layout); **figures here + local logs** | [Details](#2-3d-microchannel-cold-plate-cht-and-multi-case-benchmarking-ansys-fluent-2024-r1) |
-| **Track 2: Packaging & FEA** | **3. FCBGA Package Thermal–Mechanical Warpage FEA** | ANSYS APDL / Workbench (batch) + COMSOL (manual) | Heat-source / package warpage & operational coupling; **figures here + local reports** | [Details](#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction) |
-| **Track 2: Packaging & FEA** | **4. Thermoelastic Topology Optimisation** | Sequential thermal–elastic adjoints, projected Newton MMA | Thesis Ch. 8 validation study (Ooms 2023); **metrics here (local code)** | [Details](#4-thermoelastic-topology-optimisation) |
+| **Track 2: Structure & Packaging** | **3. FCBGA Package Thermal–Mechanical Warpage FEA** | ANSYS APDL / Workbench (batch) + COMSOL (manual) | Heat-source / package warpage & operational coupling; **figures here + local reports** | [Details](#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction) |
+| **Track 2: Structure & Packaging** | **4. Equipment Cantilever Dynamics & Anti-Resonance Redesign** | SpaceClaim + ANSYS Mechanical (friction contact, modal, FRF) | Multi-body static-modal-harmonic redesign loop; **figures here + local summary** | [Details](#4-precision-equipment-cantilever-dynamics-and-anti-resonance-redesign-spaceclaim--ansys-mechanical) |
+| **Track 2: Structure & Packaging** | **5. Thermoelastic Topology Optimisation** | Sequential thermal–elastic adjoints, projected Newton MMA | Thesis Ch. 8 validation study (Ooms 2023); **metrics here (local code)** | [Details](#5-thermoelastic-topology-optimisation) |
 
 ---
 
@@ -80,9 +83,13 @@ Built a 3D conjugate heat transfer (CHT) unit-cell model (copper base, water mic
 
 ![A1 pressure drop vs Fig. 4b](assets/coldplate_fig4_dp_vs_re.png)
 
+![A1 3D mid-channel velocity and outlet thermal boundary layer slices](assets/coldplate_3d_midplane_outlet.png)
+
+![100 vs 200 W/cm² thermal field comparison](assets/coldplate_100_vs_200_contours.png)
+
 ---
 
-## Track 2: Packaging & Thermo-Structural FEA (Structure & Thermal Stress)
+## Track 2: Structural Dynamics & Packaging FEA (Modal · FRF · Warpage)
 
 ### 3. FCBGA Package Thermal–Mechanical Warpage FEA (Literature Reproduction)
 
@@ -100,9 +107,25 @@ Reproduced bare-package ball-array warpage from Shih et al. (2023) using ANSYS A
 
 ---
 
-### 4. Thermoelastic Topology Optimisation
+### 4. Precision Equipment Cantilever Dynamics and Anti-Resonance Redesign (SpaceClaim + ANSYS Mechanical)
 
-> **Role**: Companion 2D validation study for Thesis Ch. 8 (reproducing Ooms et al., 2023; independent of the FCBGA geometry), targeting thermal-gradient-induced deformation via sequential thermal–elastic adjoint sensitivities.
+> **Role**: Built for precision semiconductor/laser equipment structural reliability, closing the full multi-body CAE loop: bolted frictional contact statics $\to$ pre-stressed modal $\to$ harmonic sweep $\to$ V1/V2 anti-resonance redesign.
+
+- **Multi-Body Assembly & Boundary Conditions**: Parametric 9-body assembly built in SpaceClaim (Al 6061-T6 ribbed hollow box cantilever & payload block + structural steel mounting flange + 6×M12 bolts; total mass $27.12\ \mathrm{kg}$ for V1 vs. $30.00\ \mathrm{kg}$ for V2, $+10.6$%). Configured `Static Structural → Pre-Stressed Modal → Mode Superposition Harmonic Response` in ANSYS Workbench with bolt-flange frictional contact ($\mu = 0.15$), `6 × 25 kN` bolt pretension (`Load → Lock`), $2{,}500\ \mathrm{N}$ tip static load, and $10\text{–}800\ \mathrm{Hz}$ rotating-unbalance quadrature harmonic excitation ($`m_e r = 10^{-3}\ \mathrm{kg\cdot m}`$, damping $\zeta = 0.02$ vs. $0.05$).
+- **3-Grid Convergence & Analytical Checks (V1 Baseline)**: Across 15,854 / 37,234 / 83,791 quadratic tetrahedral (SOLID187) meshes, medium-to-fine shifts are $1.30$% for $`f_1`$ ($140.01 \to 138.21\ \mathrm{Hz}$), $1.06$% for $`f_2`$ ($190.87 \to 188.87\ \mathrm{Hz}$), $0.15$% for $`f_3`$ ($599.50 \to 598.58\ \mathrm{Hz}$), and $\le 0.28$% for harmonic peak $|U_z|$. Comparing analytical Rayleigh cantilever bounds ($182.5\text{–}193.3\ \mathrm{Hz}$, static deflection $0.322\ \mathrm{mm}$) against bolted multi-body FEM ($138.21\ \mathrm{Hz}$, $0.8469\ \mathrm{mm}$) quantifies bolted flange compliance; half-power (-3 dB) bandwidth extraction recovers $`\zeta_{\mathrm{est}} = 0.0206 / 0.0509`$ (vs. $0.02 / 0.05$ input, $2.50\times$ peak reduction).
+- **V1 → V2 Anti-Resonance Redesign (Fine Mesh)**: Thickening arm walls ($8 \to 11\ \mathrm{mm}$) and adding 2 internal bulkheads plus $175\ \mathrm{mm}$ tapered root gussets ($+10.6$% mass) raises $`f_1`$ to $166.52\ \mathrm{Hz}$ (**+20.5%**), $`f_2`$ to $235.95\ \mathrm{Hz}$ (**+24.9%**), and $`f_3`$ to $697.49\ \mathrm{Hz}$ (**+16.5%**), while cutting static tip deflection from $0.8469$ to $0.6011\ \mathrm{mm}$ (**-29.0%**). At V1's critical bending ($138.2\ \mathrm{Hz}$) and torsion ($598.6\ \mathrm{Hz}$) resonance frequencies, tip dynamic amplitude $|U_z|$ drops by **90.5%** ($4.869 \to 0.460\ \mathrm{mm}$) and **87.1%** ($10.408 \to 1.346\ \mathrm{mm}$), respectively.
+
+![2A-1 3D stress and modal contours](assets/equip_2a1_3d_panel.png)
+
+![2A-1 3-mesh convergence and V1 vs V2 modal shift](assets/equip_2a1_convergence_modal.png)
+
+![2A-1 V1 vs V2 harmonic FRF and resonance attenuation](assets/equip_2a1_frf_v1_vs_v2.png)
+
+---
+
+### 5. Thermoelastic Topology Optimisation
+
+> **Role**: Companion 2D validation study for Thesis Ch. 8 (reproducing Ooms et al., 2023; independent of the FCBGA and cantilever geometries), targeting thermal-gradient-induced deformation via sequential thermal–elastic adjoint sensitivities.
 
 - Same-design reproduction matches Ooms et al. (2023) displacements/compliance to $\sim 10^{-10}$ (analytic sensitivities verified to $\sim 10^{-8}$) under a compliance limit $\le 1.10\times$ mechanical baseline (1.05× in Case C2).
 - Reduces filtered squared-displacement objective by **28.3%** (**19.0%** after crisp thresholding; **15.3%** RMS displacement reduction), while switching the MMA dual subproblem to projected Newton cuts full 80×40 (60-step) wall-clock time by **~4.8–5.0×**.
@@ -111,6 +134,6 @@ Reproduced bare-package ball-array warpage from Shih et al. (2023) using ANSYS A
 
 ## Technical Stack & Engineering Background
 
-- **Simulation & CAD**: ANSYS (Fluent / Mechanical / APDL / Workbench), COMSOL Multiphysics, MATLAB (FEM & discrete adjoints), SolidWorks / Siemens NX / AutoCAD
+- **Simulation & CAD**: ANSYS (Fluent / Mechanical / APDL / Workbench / SpaceClaim), COMSOL Multiphysics, MATLAB (FEM & discrete adjoints), SolidWorks / Siemens NX / AutoCAD
 - **Computing & Automation**: Python (PyTorch, NumPy, SciPy, Matplotlib, headless Fluent/WB batch pipelines), Git / Linux workflows
 - **Field & Facilities Experience**: 2 years as FE Etch Equipment Engineer at SMIC Shenzhen (Mattson A2 / LAM / KLA installation & acceptance, chiller/cooling-loop overhaul and improvement, vacuum/RF/MFC troubleshooting, SPC/DOE root-cause closure)
