@@ -11,7 +11,7 @@
 - **流热耦合拓扑优化与 AI 成本审计**：在 MATLAB 中实现二维流热耦合有限元与精确离散伴随（2D Fluent 复核目标温升 **-28.50%**），并对 PyTorch 代理进行全成本盈亏平衡审计（[`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)）。
 - **三维液冷 CFD 与多工况对标**：使用 ANSYS Fluent 2024 R1 完成铜微通道冷板 3D 共轭传热三网格收敛（**GCI ≤ 0.62%**）、6 工况文献对标及三维流场/热场切片分析。
 - **封装热–力 FEA 交叉校核**：复现 FCBGA 裸封装翘曲实验，APDL / Workbench / COMSOL 交叉一致至 5 位有效数字，标定有效无应力温度至 **81.0 °C** 并完成 50 W 工作态耦合分析。
-- **设备结构动力学与抗共振改型**：在 SpaceClaim + ANSYS Mechanical 中建立 9 体螺栓法兰箱型悬臂装配，完成摩擦接触+预紧静力 $\to$ 预应力模态 $\to$ 伺服不平衡谐响应 $\to$ V2 加筋改型闭环，实现移频避振（ $`f_1`$ **+20.5%**；V1 共振频点处动位移 **-90.5% / -87.1%**，V2 自身一阶峰值 **-4.8%**；[`equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics)）。
+- **设备悬臂结构动力学与抗共振改型**：在 SpaceClaim + ANSYS Mechanical 中建立 9 体螺栓法兰箱型悬臂装配，完成摩擦接触+预紧静力 $\to$ 预应力模态 $\to$ 伺服不平衡谐响应 $\to$ V2 加筋改型闭环，实现移频避振（ $`f_1`$ **+20.5%**；V1 共振频点处动位移 **-90.5% / -87.1%**，V2 自身一阶峰值 **-4.8%**；[`equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics)）。
 
 本作品集围绕**电子器件热管理、封装热–力可靠性与精密设备结构动力学**展开，分为两条各自独立的工程主线：
 
@@ -35,10 +35,10 @@
       <p><b>三、<a href="#三-fcbga-封装热力翘曲有限元复现公开文献复现">FCBGA 封装热–力翘曲有限元复现</a></b><br/>
       <code>ANSYS APDL/WB</code> · <code>COMSOL</code> · <code>50 W 工作态耦合</code><br/>
       多求解器 5 位有效数字一致 · T<sub>eff</sub> = 81.0 °C · 翘曲降 43.9% · <a href="#三-fcbga-封装热力翘曲有限元复现公开文献复现">详情</a></p>
-      <p><b>四、<a href="#四-精密设备悬臂结构动力学与抗共振改型spaceclaim--ansys-mechanical">精密设备悬臂结构动力学与抗共振改型</a></b><br/>
+      <p><b>四、<a href="#四-设备悬臂结构动力学与抗共振改型spaceclaim--ansys-mechanical">设备悬臂结构动力学与抗共振改型</a></b><br/>
       <code>SpaceClaim</code> · <code>ANSYS Mechanical</code> · <code>摩擦接触/模态/FRF</code><br/>
       V1→V2 移频 f<sub>1</sub> <b>+20.5%</b> · V1 共振点动位移 -90.5%（V2 峰 -4.8%）<br/>
-      仓库：<a href="https://github.com/Excalibursoran/equip-cantilever-dynamics">equip-cantilever-dynamics</a> · <a href="#四-精密设备悬臂结构动力学与抗共振改型spaceclaim--ansys-mechanical">详情</a></p>
+      仓库：<a href="https://github.com/Excalibursoran/equip-cantilever-dynamics">equip-cantilever-dynamics</a> · <a href="#四-设备悬臂结构动力学与抗共振改型spaceclaim--ansys-mechanical">详情</a></p>
       <p><b>五、<a href="#五-热结构耦合拓扑优化温度梯度下热致变形控制">热–结构耦合拓扑优化（二维方法验证）</a></b><br/>
       <code>MATLAB 顺序热–力伴随</code> · <code>投影牛顿 MMA</code><br/>
       复现 Ooms (2023) 至 10<sup>-10</sup> · D<sub>th</sub> <b>-28.3%</b> · MMA 提速 4.8–5.0× · <a href="#五-热结构耦合拓扑优化温度梯度下热致变形控制">详情</a></p>
@@ -113,11 +113,11 @@
 
 ---
 
-### 四、 精密设备悬臂结构动力学与抗共振改型（SpaceClaim + ANSYS Mechanical）
+### 四、 设备悬臂结构动力学与抗共振改型（SpaceClaim + ANSYS Mechanical）
 
 > **开源脚本与数据**：[`Excalibursoran/equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics)（含 SpaceClaim `.scdoc` 装配、Mechanical 批处理脚本、全工况 FRF CSV 与解析校核代码）。
 
-面向精密设备悬臂支撑结构的抗共振设计需求，构建多体装配静力–接触–预应力模态–谐响应–结构改型闭环，验证紧固件连接柔性建模与刚度改型效果：
+构建设备悬臂支撑结构的多体装配静力–接触–预应力模态–谐响应–改型闭环，量化螺栓连接柔性与加筋移频避振效果：
 
 - **多体建模与边界设定**：在 SpaceClaim 中参数化构建 9 体装配（Al 6061-T6 带肋镂空箱型悬臂与末端载荷头 + 结构钢底座 + 6×M12 螺栓；V1 总重 $27.12\ \mathrm{kg}$ ，V2 加筋后 $30.00\ \mathrm{kg}$ ，总质量 $+10.6$% 、悬臂本体体积 $+25.4$% ），在 ANSYS Workbench 建立 `Static Structural → Pre-Stressed Modal → Mode Superposition Harmonic Response` 流程。悬臂法兰–底座及螺栓头承压面设摩擦接触（ $\mu = 0.15$ ），螺纹段与载荷头设 Bonded，施加 `6 × 25 kN` 螺栓预紧（Load→Lock）、 $2{,}500\ \mathrm{N}$ 端部静载荷与 $10\text{–}800\ \mathrm{Hz}$ 正交 90° 相位旋转不平衡扫频激励（线性小变形假设，参考偏心量 $`m_e r = 10^{-3}\ \mathrm{kg\cdot m}`$ 下幅值按比例缩放；阻尼比 $\zeta = 0.02$ vs $0.05$ ）。模态与谐响应基于静力预紧终态接触线性化求解。
 - **网格敏感性与理论校核（V1 基线）**：在 15,854 / 37,234 / 83,791（SOLID187 二阶四面体）三套网格下，三阶频率 $`f_3`$（ $0.15$% ）与谐响应峰值 $`|U_z|`$（ $\le 0.28$% ）收敛， $`f_1/f_2`$ 中到细差异分别为 $1.30$%（ $140.01 \to 138.21\ \mathrm{Hz}$ ）与 $1.06$%（ $190.87 \to 188.87\ \mathrm{Hz}$ ）；静变形（ $13.5$% ）与局部梁应力（ $13.3$% ）受螺栓接触区网格影响，随网格加密仍在变化。等效长度 $0.565\text{–}0.587\ \mathrm{m}$ 的 Rayleigh 悬臂解析解（基频 $182.5\text{–}193.3\ \mathrm{Hz}$ ，端部静挠度 $0.322\ \mathrm{mm}$ ）与螺栓多体 FEM（ $138.21\ \mathrm{Hz}$ ，端部 `Tip_Uz` $0.790\ \mathrm{mm}$ 、全模型最大变形 $0.8469\ \mathrm{mm}$ ；开窗截面名义弯曲应力 $4.26\ \mathrm{MPa}$ 对应局部峰值 $32.13\ \mathrm{MPa}$ ）之差源于法兰螺栓连接柔性与远端镂空窗口。在 V1 中网格下由归一化柔度（ $`|U|/(m_e r \omega^2)`$ ）半功率带宽（-3 dB）反算阻尼比 $`\zeta_{\mathrm{est}} = 0.0206 / 0.0509`$ 与输入一致（振幅比 $2.50\times$ ），确认后处理自洽性。

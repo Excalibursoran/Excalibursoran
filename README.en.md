@@ -12,7 +12,7 @@
 - **Custom Solver & Physics–ML Audit**: Built a 2D thermofluid FEM and exact discrete adjoint solver in MATLAB (2D Fluent check: **-28.50%** objective temperature rise) with a full-cost break-even audit of PyTorch surrogates ([`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)).
 - **3D Cold-Plate CFD & Benchmarking**: Completed 3-grid convergence (**GCI ≤ 0.62%**), 6-case literature benchmarking, and 3D thermal/velocity slice diagnostics in ANSYS Fluent 2024 R1 for a copper microchannel cold plate.
 - **Package Thermal–Mechanical FEA**: Reproduced FCBGA bare-package warpage across APDL, Workbench, and COMSOL (5-sig-fig agreement), calibrated effective stress-free temperature to **81.0 °C**, and analyzed 50 W operational coupling.
-- **Equipment Structural Dynamics & Redesign**: Built a parametric 9-body bolted box-cantilever assembly in SpaceClaim + ANSYS Mechanical (`Static → Pre-Stressed Modal → Harmonic FRF`), achieving **+20.5%** $`f_1`$ shift and **-90.5% / -87.1%** tip-amplitude reduction at V1's resonant frequencies via V2 stiffening detuning (V2 1st-mode peak **-4.8%**; [`equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics)).
+- **Equipment Cantilever Dynamics & Anti-Resonance Redesign**: Built a parametric 9-body bolted box-cantilever assembly in SpaceClaim + ANSYS Mechanical (`Static → Pre-Stressed Modal → Harmonic FRF`), achieving **+20.5%** $`f_1`$ shift and **-90.5% / -87.1%** tip-amplitude reduction at V1's resonant frequencies via V2 stiffening (V2 1st-mode peak **-4.8%**; [`equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics)).
 
 This portfolio centers on **electronics thermal management, package thermal–mechanical reliability, and precision equipment structural dynamics**, organized into two independent engineering tracks:
 
@@ -36,10 +36,10 @@ This portfolio centers on **electronics thermal management, package thermal–me
       <p><b>3. <a href="#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction">FCBGA Package Thermal–Mechanical Warpage FEA</a></b><br/>
       <code>ANSYS APDL/WB</code> · <code>COMSOL</code> · <code>50 W Operational Coupling</code><br/>
       5-sig-fig solver parity · T<sub>eff</sub> = 81.0 °C · warpage -43.9% · <a href="#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction">Details</a></p>
-      <p><b>4. <a href="#4-precision-equipment-cantilever-dynamics-and-detuning-redesign-spaceclaim--ansys-mechanical">Equipment Cantilever Dynamics & Detuning Redesign</a></b><br/>
+      <p><b>4. <a href="#4-equipment-cantilever-dynamics-and-anti-resonance-redesign-spaceclaim--ansys-mechanical">Equipment Cantilever Dynamics & Anti-Resonance Redesign</a></b><br/>
       <code>SpaceClaim</code> · <code>ANSYS Mechanical</code> · <code>Friction/Modal/FRF</code><br/>
       V1→V2 f<sub>1</sub> shift <b>+20.5%</b> · -90.5% at V1 resonance (V2 peak -4.8%)<br/>
-      Repo: <a href="https://github.com/Excalibursoran/equip-cantilever-dynamics">equip-cantilever-dynamics</a> · <a href="#4-precision-equipment-cantilever-dynamics-and-detuning-redesign-spaceclaim--ansys-mechanical">Details</a></p>
+      Repo: <a href="https://github.com/Excalibursoran/equip-cantilever-dynamics">equip-cantilever-dynamics</a> · <a href="#4-equipment-cantilever-dynamics-and-anti-resonance-redesign-spaceclaim--ansys-mechanical">Details</a></p>
       <p><b>5. <a href="#5-thermoelastic-topology-optimisation">Thermoelastic Topology Optimisation (Thesis Ch. 8)</a></b><br/>
       <code>MATLAB Sequential Adjoint</code> · <code>Projected Newton MMA</code><br/>
       Ooms (2023) match to 10<sup>-10</sup> · D<sub>th</sub> <b>-28.3%</b> · MMA 4.8–5.0× faster · <a href="#5-thermoelastic-topology-optimisation">Details</a></p>
@@ -102,11 +102,11 @@ Reproduced bare-package ball-array warpage from Shih et al. (2023) using ANSYS A
 
 ---
 
-### 4. Precision Equipment Cantilever Dynamics and Detuning Redesign (SpaceClaim + ANSYS Mechanical)
+### 4. Equipment Cantilever Dynamics and Anti-Resonance Redesign (SpaceClaim + ANSYS Mechanical)
 
 > **Open-Source Repo**: [`Excalibursoran/equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics) (SpaceClaim `.scdoc` assemblies, Mechanical batch ACT scripts, FRF CSVs, and analytical verification code).
 
-Built a multi-body static-modal-harmonic-redesign loop for a precision equipment cantilever support, modeling bolted joint compliance and evaluating stiffening-based resonance detuning:
+Built a multi-body static-modal-harmonic redesign loop for an equipment cantilever support to model bolted joint compliance and quantify stiffening-based anti-resonance shifts:
 
 - **Multi-Body Assembly & Boundary Conditions**: Parametric 9-body assembly built in SpaceClaim (Al 6061-T6 ribbed hollow box cantilever & payload block + structural steel pedestal + 6×M12 bolts; total assembly mass $27.12\ \mathrm{kg}$ for V1 vs. $30.00\ \mathrm{kg}$ for V2, $+10.6$% total mass, $+25.4$% cantilever volume). Configured `Static Structural → Pre-Stressed Modal → Mode Superposition Harmonic Response` in ANSYS Workbench with frictional contact ($\mu = 0.15$) on flange–pedestal and under-head bolt interfaces, `Bonded` contact on threaded shanks and payload block, `6 × 25 kN` bolt pretension (`Load → Lock`), $2{,}500\ \mathrm{N}$ tip static load, and $10\text{–}800\ \mathrm{Hz}$ quadrature rotating-unbalance sweep (linear small-deformation scaling around $`m_e r = 10^{-3}\ \mathrm{kg\cdot m}`$, damping $\zeta = 0.02$ vs. $0.05$). Modal and harmonic stages linearize contact at the pre-loaded static state.
 - **Mesh Sensitivity & Analytical Checks (V1 Baseline)**: Across 15,854 / 37,234 / 83,791 quadratic tetrahedral (SOLID187) meshes, $`f_3`$ ($0.15$%) and harmonic peak $`|U_z|`$ ($\le 0.28$%) are converged, while medium-to-fine shifts are $1.30$% for $`f_1`$ ( $140.01 \to 138.21\ \mathrm{Hz}$ ) and $1.06$% for $`f_2`$ ( $190.87 \to 188.87\ \mathrm{Hz}$ ); static deformation ($13.5$%) and local beam stress ($13.3$%) remain sensitive to bolted contact discretization. Comparing Rayleigh cantilever point estimates (effective length $0.565\text{–}0.587\ \mathrm{m}$: $182.5\text{–}193.3\ \mathrm{Hz}$, tip deflection $0.322\ \mathrm{mm}$) against bolted FEM ($138.21\ \mathrm{Hz}$, tip `Tip_Uz` $0.790\ \mathrm{mm}$, global max $0.8469\ \mathrm{mm}$; cutout nominal stress $4.26\ \mathrm{MPa}$ vs. FEM peak $32.13\ \mathrm{MPa}$) attributes the extra compliance to bolted flange flexibility and the distal cutout. Half-power (-3 dB) extraction on normalized compliance ($`|U|/(m_e r \omega^2)`$, V1 medium mesh) recovers $`\zeta_{\mathrm{est}} = 0.0206 / 0.0509`$ against $0.02 / 0.05$ inputs ($2.50\times$ peak ratio), confirming post-processing consistency.
