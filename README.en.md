@@ -66,9 +66,9 @@ flowchart LR
 
 Built a 3D conjugate heat transfer (CHT) unit-cell model (copper base, water microchannel, polycarbonate cover) with piecewise-linear temperature-dependent water viscosity $\mu(T)$ and second-order upwind discretization against Qu & Mudawar (2002) across **6 operating points ($100/200\ \mathrm{W/cm^2}$, $Re = 226\text{–}1454$)**:
 
-- **3-Grid Convergence ($Re = 890,\ 100\ \mathrm{W/cm^2}$)**: Structured orthogonal Hex8 meshes (111,780 / 252,000 / 550,095 cells) show strictly **monotone convergence** across $\Delta p_{\mathrm{ch}}$ ($33.35\ \mathrm{kPa}$), $\Delta T_{\mathrm{out}}$ ($10.68\ \mathrm{K}$), peak bottom rise ($50.55\ \mathrm{K}$), and TC4 rise ($42.14\ \mathrm{K}$), with Celik (2008) **$\mathrm{GCI}_{21} \le 0.62\%$** ($\Delta p$: 0.62%, $T_{\mathrm{bot,max}}$: 0.44%). Energy imbalance is $\le 0.000014\%$ across all 6 cases, with outlet temperature rise matching hand-calculated enthalpy balance within $0.014\ \mathrm{K}$.
+- **3-Grid Convergence ($Re = 890,\ 100\ \mathrm{W/cm^2}$)**: Structured orthogonal Hex8 meshes (111,780 / 252,000 / 550,095 cells) show strictly **monotone convergence** across $\Delta p_{\mathrm{ch}}$ ($33.35\ \mathrm{kPa}$), $\Delta T_{\mathrm{out}}$ ($10.68\ \mathrm{K}$), peak bottom rise ($50.55\ \mathrm{K}$), and TC4 rise ($42.14\ \mathrm{K}$), with Celik (2008) **$\mathrm{GCI}_{21} \le 0.62$%** ($\Delta p$: 0.62%, $T_{\mathrm{bot,max}}$: 0.44%). Energy imbalance is $\le 0.000014$% across all 6 cases, with outlet temperature rise matching hand-calculated enthalpy balance within $0.014\ \mathrm{K}$.
 - **Multi-Case Validation & Physics Breakdown** (digitized Fig. 4b & Fig. 7a/b):
-  - At low Reynolds number ($Re = 226$, $42.05\ \mathrm{K}$ water rise), all 4 thermocouples match experiments within **2.40% RMS** (all $\le 4\%$); at higher $Re$ and heat flux, Fluent follows the same upward offset trend as Qu & Mudawar's own numerical curves (+8%–20%), traced to simplified underside air slots and entrance/roughness effects;
+  - At low Reynolds number ($Re = 226$, $42.05\ \mathrm{K}$ water rise), all 4 thermocouples match experiments within **2.40% RMS** (all $\le 4$%); at higher $Re$ and heat flux, Fluent follows the same upward offset trend as Qu & Mudawar's own numerical curves (+8%–20%), traced to simplified underside air slots and entrance/roughness effects;
   - Higher heat flux ($200\ \mathrm{W/cm^2}$) reduces channel pressure drop vs. $100\ \mathrm{W/cm^2}$ at comparable $Re$ due to lower $\mu(T)$, while the offset against total plenum-to-plenum $\Delta P$ ($+1.25\text{–}+11.37\ \mathrm{kPa}$) scales monotonically with $\rho u_{\mathrm{in}}^2$ contraction/expansion minor losses (Eqs. 18–22).
 
 ![A1 6-case thermocouple validation](assets/coldplate_fig7_all6.png)
@@ -86,8 +86,8 @@ Built a 3D conjugate heat transfer (CHT) unit-cell model (copper base, water mic
 Reproduced board-level FCBGA warpage from Shih et al. (2023) using ANSYS APDL / Workbench and COMSOL Multiphysics:
 
 - **Cross-solver verification**: COMSOL matches APDL to **5 significant figures**; APDL vs. Workbench differs by -0.07%.
-- **Calibration & sensitivity**: Calibrated effective stress-free temperature to $T_{\text{eff}} = 81.0\,^\circ\text{C}$ matching the $122\,\mu\text{m}$ shadow-moiré measurement (vs. $286.9\,\mu\text{m}$ at nominal $150\,^\circ\text{C}$), with parametric sensitivity across substrate CTE (±10% $\Rightarrow 75.8\text{–}87.5\,^\circ\text{C}$).
-- **Operational thermal–mechanical state (H1, COMSOL)**: Under $50\,\text{W}$ chip heat dissipation and equivalent top convection, junction temperature reaches $54.16\,^\circ\text{C}$ and array warpage drops to $68.49\,\mu\text{m}$ (**−43.9%** vs. $122.02\,\mu\text{m}$ at room temperature).
+- **Calibration & sensitivity**: Calibrated effective stress-free temperature to $T_{\text{eff}} = 81.0^\circ\text{C}$ matching the $122\ \mu\text{m}$ shadow-moiré measurement (vs. $286.9\ \mu\text{m}$ at nominal $150^\circ\text{C}$), with parametric sensitivity across substrate CTE (±10% $\Rightarrow 75.8\text{–}87.5^\circ\text{C}$).
+- **Operational thermal–mechanical state (H1, COMSOL)**: Under $50\ \text{W}$ chip heat dissipation and equivalent top convection, junction temperature reaches $54.16^\circ\text{C}$ and array warpage drops to $68.49\ \mu\text{m}$ (**−43.9%** vs. $122.02\ \mu\text{m}$ at room temperature).
 
 ![FCBGA warpage contours](assets/fcbga_warpage_contours.png)
 
