@@ -80,7 +80,7 @@ Built a 3D conjugate heat transfer (CHT) model in ANSYS Fluent 2024 R1 for the s
 
 ![Channel pressure drop vs. Fig. 4b total pressure drop (a) and dynamic-head normalized loss ratio Keff (b)](assets/coldplate_fig4_dp_vs_re.png)
 
-![3D slices: mid-channel T/|V| development and outlet |V|/T boundary layers (outlet scaled non-isotropically)](assets/coldplate_3d_midplane_outlet.png)
+![3D slices: mid-channel T/|V| development (a/b) and outlet |V|/T boundary layers (c/d) (non-isotropic coordinates; channel section 231×713 μm)](assets/coldplate_3d_midplane_outlet.png)
 
 ![100 W/cm² · Re 890 vs 200 W/cm² · Re 442 thermal field comparison](assets/coldplate_100_vs_200_contours.png)
 

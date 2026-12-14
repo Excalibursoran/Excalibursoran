@@ -91,7 +91,7 @@
 
 ![冷板通道压降与 Fig. 4b 总压降对比（a）及动压头归一化局部损失系数 Keff（b）](assets/coldplate_fig4_dp_vs_re.png)
 
-![冷板中截面温度/速度发展与出口速度/温度边界层三维切片（出口截面非等比例显示）](assets/coldplate_3d_midplane_outlet.png)
+![冷板中截面温度/速度发展（a/b）与出口速度/温度边界层切片（c/d）（均采用非等比例坐标展示；实际通道截面 231×713 μm）](assets/coldplate_3d_midplane_outlet.png)
 
 ![100 W/cm² · Re 890 vs 200 W/cm² · Re 442 截面温度场对比](assets/coldplate_100_vs_200_contours.png)
 
