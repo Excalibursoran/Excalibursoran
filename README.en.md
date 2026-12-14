@@ -1,8 +1,8 @@
-# Yu Rong (肜誉) · Thermofluid CFD · Structural Dynamics & Packaging FEA · Physics–ML Portfolio
+# Yu Rong · Thermofluid CFD · Structural Dynamics & Packaging FEA · Physics–ML Portfolio
 
 > M.Eng in Mechanical Engineering (Computational Mechanics), The University of Sydney (Dec 2026)  
 > 2 Years Semiconductor Etch Equipment Engineer, SMIC Shenzhen (2022.08–2024.07)  
-> Focus Areas: **CAE Structural Dynamics & Thermo-Structural FEA · Liquid Cooling & Thermofluid CFD · Semiconductor / Precision Equipment R&D** (Contact details available in resume PDF)  
+> Focus Areas: **CAE Structural Dynamics & Thermo-Structural FEA · Liquid Cooling & Thermofluid CFD · Semiconductor / Precision Equipment R&D**  
 > [中文主页 (Chinese Overview)](README.md) · [Flagship Repo `thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)
 
 ---
@@ -12,9 +12,9 @@
 - **Custom Solver & Physics–ML Audit**: Built a 2D thermofluid FEM and exact discrete adjoint solver in MATLAB (2D Fluent check: **-28.50%** objective temperature rise) with a full-cost break-even audit of PyTorch surrogates ([`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)).
 - **3D Cold-Plate CFD & Benchmarking**: Completed 3-grid convergence (**GCI ≤ 0.62%**), 6-case literature benchmarking, and 3D thermal/velocity slice diagnostics in ANSYS Fluent 2024 R1 for a copper microchannel cold plate.
 - **Package Thermal–Mechanical FEA**: Reproduced FCBGA bare-package warpage across APDL, Workbench, and COMSOL (5-sig-fig agreement), calibrated effective stress-free temperature to **81.0 °C**, and analyzed 50 W operational coupling.
-- **Equipment Structural Dynamics & Redesign**: Built a parametric 9-body bolted box-cantilever assembly in SpaceClaim + ANSYS Mechanical (`Static → Pre-Stressed Modal → Harmonic FRF`), validating V2 stiffening redesign (**+20.5%** $`f_1`$, **-90.5% / -87.1%** resonant attenuation).
+- **Equipment Structural Dynamics & Redesign**: Built a parametric 9-body bolted box-cantilever assembly in SpaceClaim + ANSYS Mechanical (`Static → Pre-Stressed Modal → Harmonic FRF`), achieving **+20.5%** $`f_1`$ shift and **-90.5% / -87.1%** tip-amplitude reduction at V1's resonant frequencies via V2 stiffening detuning (V2 1st-mode peak **-4.8%**).
 
-This portfolio centers on **electronics thermal management, package thermal–mechanical reliability, and precision equipment structural dynamics**, organized into two independent engineering tracks with distinct geometries and solvers (only Project 1 has a standalone code repository; all other benchmarks are summarized here with figures and local verification records):
+This portfolio centers on **electronics thermal management, package thermal–mechanical reliability, and precision equipment structural dynamics**, organized into two independent engineering tracks:
 
 ```mermaid
 flowchart LR
@@ -22,17 +22,17 @@ flowchart LR
 
     subgraph Cooling["Track 1: Liquid Cooling Side (Flow & Conjugate Heat Transfer)"]
         direction TB
-        P1["Project 1: 2D Thermofluid TO & Full-Cost ML Audit<br/>MATLAB FEM/Adjoint · PyTorch · 2D Fluent Check<br/>Standalone Repo: thermofluid-forced-to"]
-        P2["Project 2: 3D Microchannel Cold-Plate CHT Benchmarking<br/>ANSYS Fluent 2024 R1 · 100/200 W/cm² · 6 Cases<br/>Qu & Mudawar (2002) Straight-Channel Benchmarking"]
-        P1 -. "Shared cooling domain · independent geometry & equations (P2 does not validate P1)" .- P2
+        P1["Project 1: 2D Thermofluid TO & Full-Cost ML Audit<br/>MATLAB FEM/Adjoint · PyTorch · 2D Fluent Check<br/>Repo: thermofluid-forced-to"]
+        P2["Project 2: 3D Microchannel Cold-Plate CHT Benchmarking<br/>ANSYS Fluent 2024 R1 · 100/200 W/cm² · 6 Cases<br/>Qu & Mudawar (2002) Straight-Channel Unit Cell"]
+        P1 -. "Shared cooling domain · independent models" .- P2
     end
 
     subgraph Struct["Track 2: Structural Dynamics & Packaging FEA (Modal · FRF · Warpage)"]
         direction TB
-        P3["Project 3: FCBGA Package Thermal-Mechanical Warpage FEA<br/>ANSYS APDL/WB + COMSOL · 50 W Operational Coupling<br/>Shih et al. (2023) Bare-Package Reproduction & Calibration"]
-        P4["Project 4: Precision Equipment Cantilever Dynamics & Redesign<br/>SpaceClaim + ANSYS Mechanical · Bolt Pretension · Modal/FRF<br/>V1→V2 Redesign Loop (f1 +20.5%, -90.5% Resonance Drop)"]
-        P5["Project 5: Thermoelastic Topology Optimisation (Method Validation)<br/>Sequential Thermal-Elastic Adjoint · Projected Newton MMA<br/>Thesis Ch. 8 Companion Study (Ooms et al. 2023)"]
-        P3 -. "Shared thermal-deformation theme · independent geometry & loads" .- P5
+        P3["Project 3: FCBGA Package Thermal-Mechanical Warpage FEA<br/>ANSYS APDL/WB + COMSOL · 50 W Operational Coupling<br/>Shih et al. (2023) Bare-Package Calibration"]
+        P4["Project 4: Precision Equipment Cantilever Dynamics & Redesign<br/>SpaceClaim + ANSYS Mechanical · Bolt Pretension · Modal/FRF<br/>V1→V2 Detuning (+20.5% f1, -90.5% at V1 Resonance)"]
+        P5["Project 5: Thermoelastic Topology Optimisation<br/>Sequential Thermal-Elastic Adjoint · Projected Newton MMA<br/>Thesis Ch. 8 Study (Ooms et al. 2023)"]
+        P3 -. "Shared thermal-deformation theme · independent models" .- P5
     end
 
     Root --> Cooling
@@ -41,13 +41,13 @@ flowchart LR
 
 ### Quick Navigation & Evidence Status
 
-| Engineering Track | Project & Scope | Core Tools & Methods | Role & Evidence Status | Direct Links |
+| Engineering Track | Project & Scope | Core Tools & Methods | Role & Evidence | Direct Links |
 |---|---|---|---|---|
-| **Track 1: Liquid Cooling** | **1. Forced-Convection TO & Full-Cost ML Audit** | MATLAB (FEM / adjoints / MMA), PyTorch, 2D Fluent check | Algorithm & Physics–ML foundation; **public code & 14 tests** | [`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to) · [ML Pipeline](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md) · [Details](#1-forced-convection-topology-optimisation-and-full-cost-ml-audit) |
-| **Track 1: Liquid Cooling** | **2. 3D Microchannel Cold-Plate CHT & Benchmarking** | ANSYS Fluent 2024 R1 (3D CHT, μ(T), 3-grid GCI) | Commercial-CFD 3D benchmarking (independent of P1 layout); **figures here + local logs** | [Details](#2-3d-microchannel-cold-plate-cht-and-multi-case-benchmarking-ansys-fluent-2024-r1) |
-| **Track 2: Structure & Packaging** | **3. FCBGA Package Thermal–Mechanical Warpage FEA** | ANSYS APDL / Workbench (batch) + COMSOL (manual) | Heat-source / package warpage & operational coupling; **figures here + local reports** | [Details](#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction) |
-| **Track 2: Structure & Packaging** | **4. Equipment Cantilever Dynamics & Anti-Resonance Redesign** | SpaceClaim + ANSYS Mechanical (friction contact, modal, FRF) | Multi-body static-modal-harmonic redesign loop; **figures here + local summary** | [Details](#4-precision-equipment-cantilever-dynamics-and-anti-resonance-redesign-spaceclaim--ansys-mechanical) |
-| **Track 2: Structure & Packaging** | **5. Thermoelastic Topology Optimisation** | Sequential thermal–elastic adjoints, projected Newton MMA | Thesis Ch. 8 validation study (Ooms 2023); **metrics here (local code)** | [Details](#5-thermoelastic-topology-optimisation) |
+| **Track 1: Liquid Cooling** | **1. Forced-Convection TO & Full-Cost ML Audit** | MATLAB (FEM / adjoints / MMA), PyTorch, 2D Fluent check | Solver & Physics–ML cost audit (public code & 14 tests) | [`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to) · [ML Pipeline](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md) · [Details](#1-forced-convection-topology-optimisation-and-full-cost-ml-audit) |
+| **Track 1: Liquid Cooling** | **2. 3D Microchannel Cold-Plate CHT & Benchmarking** | ANSYS Fluent 2024 R1 (3D CHT, μ(T), 3-grid GCI) | 3D high-flux straight-channel CFD benchmarking (figures & local logs) | [Details](#2-3d-microchannel-cold-plate-cht-and-multi-case-benchmarking-ansys-fluent-2024-r1) |
+| **Track 2: Structure & Packaging** | **3. FCBGA Package Thermal–Mechanical Warpage FEA** | ANSYS APDL / Workbench (batch) + COMSOL (manual) | Bare-package warpage calibration & operational coupling (figures & reports) | [Details](#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction) |
+| **Track 2: Structure & Packaging** | **4. Equipment Cantilever Dynamics & Detuning Redesign** | SpaceClaim + ANSYS Mechanical (friction contact, modal, FRF) | Multi-body static-modal-harmonic redesign loop (figures & summary) | [Details](#4-precision-equipment-cantilever-dynamics-and-detuning-redesign-spaceclaim--ansys-mechanical) |
+| **Track 2: Structure & Packaging** | **5. Thermoelastic Topology Optimisation** | Sequential thermal–elastic adjoints, projected Newton MMA | Thesis Ch. 8 2D validation study (metrics summarized here) | [Details](#5-thermoelastic-topology-optimisation) |
 
 ---
 
@@ -55,7 +55,7 @@ flowchart LR
 
 ### 1. Forced-Convection Topology Optimisation and Full-Cost ML Audit
 
-> **Role & Attribution**: Solver & AI-acceleration foundation · Flagship repository: **[`Excalibursoran/thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)** (`v1.8.0-dev-backoff` thesis baseline; `v1.8.1-dev-review` code-review patch). The author directed formulation, implementation, registered experiments, and analysis; early solver scaffolding used Codex prototypes and Claude assisted with code review and verification (documented in repo).
+> **Role & Attribution**: Flagship repository **[`Excalibursoran/thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)** (`v1.8.0-dev-backoff` thesis baseline; `v1.8.1-dev-review` code-review patch). Author-directed formulation, implementation, registered experiments, and analysis; early solver scaffolding used Codex prototypes and Claude assisted with code review and verification (documented in repo).
 
 - **Coupled Thermofluid FEM & Exact Adjoints** ([`src/physics/`](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/src/physics/README.md), [`src/ns/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/ns), [`src/opt/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/opt)): MATLAB finite-element implementation for steady 2D Stokes–Brinkman + conserved convection–diffusion, exact discrete adjoint sensitivities, Navier–Stokes–Brinkman Newton/chord solver (verified up to $`Re_D = 15.7`$), and self-written MMA.
   - **Verification Panel**: Ported regression matches reference snapshots ($J$ rel. diff $\le 10^{-14}$; gradients, pressure drop, and state fields bitwise identical), second-order Taylor slopes $\approx 2.00$, `testThermalConsistency` bitwise parity across thermal operators (14/14 tests pass). Under a **2× straight-channel pressure-drop constraint**, crisp re-analysis reduces objective temperature rise by **28.3%** vs. a straight channel and **12.5%** vs. the best hand-drawn channel (2D ANSYS Fluent CHT check: -28.50% and -12.66%).
@@ -70,22 +70,20 @@ flowchart LR
 
 ### 2. 3D Microchannel Cold-Plate CHT and Multi-Case Benchmarking (ANSYS Fluent 2024 R1)
 
-> **Relation to Project 1**: While Project 1 develops 2D constant-property topology optimisation and ML surrogates, this project is **modelled independently in ANSYS Fluent** on the straight rectangular copper microchannel unit cell of Qu & Mudawar (2002); it does **not** validate Project 1's optimised layouts or represent a 3D extrusion of Project 1.
-
-Built a 3D conjugate heat transfer (CHT) unit-cell model (copper base, water microchannel, polycarbonate cover) with piecewise-linear temperature-dependent water viscosity $\mu(T)$, SIMPLE coupling, second-order pressure, and second-order upwind momentum/energy schemes across **6 operating points ($100/200\ \mathrm{W/cm^2}$, $Re = 226\text{–}1454$)**:
+Built a 3D conjugate heat transfer (CHT) model in ANSYS Fluent 2024 R1 for the straight rectangular copper microchannel unit cell of Qu & Mudawar (2002) (copper base, water channel, polycarbonate cover) using piecewise-linear temperature-dependent water viscosity $\mu(T)$, SIMPLE coupling, second-order pressure, and second-order upwind momentum/energy schemes across **6 operating points ($100/200\ \mathrm{W/cm^2}$, $Re = 226\text{–}1454$)**:
 
 - **3-Grid Convergence ($Re = 890,\ 100\ \mathrm{W/cm^2}$, $`r_{32}=1.311,\ r_{21}=1.297`$)**: Structured orthogonal Hex8 meshes (111,780 / 252,000 / 550,095 cells) show strictly **monotone convergence** (production 252k-mesh values: $\Delta p_{\mathrm{ch}} = 33.35\ \mathrm{kPa}$, $\Delta T_{\mathrm{out}} = 10.68\ \mathrm{K}$, heated-bottom peak rise $50.55\ \mathrm{K}$, and TC4 rise $42.14\ \mathrm{K}$), with Celik (2008) **$\mathrm{GCI}_{21} \le 0.62$%** ($\Delta p$: 0.62%, heated-bottom peak rise: 0.44%, TC4 rise: 0.52%). Energy imbalance is $\le 0.000014$% across all 6 cases, with outlet temperature rise matching hand-calculated enthalpy balance within $0.015\ \mathrm{K}$.
-- **Multi-Case Benchmarking & Discrepancy Breakdown** (digitized Fig. 4b & Fig. 7a/b):
-  - **Thermocouple Criteria & Trends**: Against a self-imposed $\le 10$% per-sensor criterion, only $Re = 226$ ($42.05\ \mathrm{K}$ water rise) passes on all 4 sensors (**2.40% RMS**, max point error 3.99%). At higher $Re$ and heat flux, pass counts drop ($Re = 890$: 2/4, 9.78% RMS; `q200_Re442`: 3/4, 9.78% RMS; `Re = 1454 / 864 / 1220`: 0/4, 14.0%–15.7% RMS; individual point deviations +2.9% to +19.7%). At $Re = 890$, Fluent sits within $\le 1.6\ \mathrm{K}$ of Qu & Mudawar's own numerical curve (both above experiments). **Candidate discrepancy sources (unisolated)** include viscosity treatment (mean-temperature constant vs. local $\mu(T)$ ), simplified underside 1.6 mm air slots, and digitization/thermocouple uncertainty ($\approx \pm 0.5^\circ\mathrm{C}$ combined).
-  - **Pressure Drop & Minor-Loss Scaling**: At comparable $Re$ ($864$ vs. $890$), $200\ \mathrm{W/cm^2}$ yields lower channel $\Delta p$ ($25.30\ \mathrm{kPa}$) than $100\ \mathrm{W/cm^2}$ ($33.35\ \mathrm{kPa}$) due to lower $\mu(T)$. Within each heat-flux series, the offset between Qu & Mudawar's numerical total $\Delta P$ and Fluent channel $\Delta p$ rises monotonically with $Re$ ($+1.25 / +4.03 / +11.37\ \mathrm{kPa}$ at $100\ \mathrm{W/cm^2}$; $+3.63 / +4.64 / +8.40\ \mathrm{kPa}$ at $200\ \mathrm{W/cm^2}$). For $Re \ge 864$, this offset corresponds to $1.0\text{–}1.2$ channel dynamic heads, consistent in order of magnitude with plenum contraction/expansion minor losses (Eqs. 18–22), whereas low $Re$ cases ($Re = 226,\ 890$) show channel $\Delta p$ exceeding measured total $\Delta P$, indicating remaining viscosity-model and low $\Delta P$ measurement effects.
+- **Multi-Case Benchmarking & Discrepancy Analysis** (digitized Fig. 4b & Fig. 7a/b):
+  - **Thermocouple Criteria & Trends**: Against a $\le 10$% per-sensor criterion, $Re = 226$ ($42.05\ \mathrm{K}$ water rise) passes on all 4 sensors (**2.40% RMS**, max point error 3.99%). At higher $Re$ and heat flux, pass counts are 2/4 at $Re = 890$ (9.78% RMS), 3/4 at `q200_Re442` (9.78% RMS), and 0/4 at `Re = 1454 / 864 / 1220` (14.0%–15.7% RMS; individual point deviations +2.9% to +19.7%). At $Re = 890$, Fluent lies within $\le 1.6\ \mathrm{K}$ of Qu & Mudawar's own numerical curve (both above experiments). Candidate discrepancy sources include viscosity treatment (mean-temperature constant vs. local $\mu(T)$ ), simplified underside 1.6 mm air slots, and digitization/thermocouple uncertainty ($\approx \pm 0.5^\circ\mathrm{C}$ combined).
+  - **Pressure Drop & Minor-Loss Scaling**: At comparable $Re$ ($864$ vs. $890$), $200\ \mathrm{W/cm^2}$ yields lower channel $\Delta p$ ($25.30\ \mathrm{kPa}$) than $100\ \mathrm{W/cm^2}$ ($33.35\ \mathrm{kPa}$) due to lower $\mu(T)$. Within each heat-flux series, the offset between Qu & Mudawar's numerical total $\Delta P$ and Fluent channel $\Delta p$ rises with $Re$ ($+1.25 / +4.03 / +11.37\ \mathrm{kPa}$ at $100\ \mathrm{W/cm^2}$; $+3.63 / +4.64 / +8.40\ \mathrm{kPa}$ at $200\ \mathrm{W/cm^2}$). For $Re \ge 864$, this offset corresponds to $1.0\text{–}1.2$ channel dynamic heads, consistent in order of magnitude with plenum contraction/expansion minor losses (Eqs. 18–22), whereas low $Re$ cases ($Re = 226,\ 890$) show channel $\Delta p$ exceeding measured total $\Delta P$, reflecting viscosity-model differences and low $\Delta P$ measurement uncertainty.
 
 ![A1 6-case thermocouple validation](assets/coldplate_fig7_all6.png)
 
 ![A1 pressure drop vs Fig. 4b](assets/coldplate_fig4_dp_vs_re.png)
 
-![A1 3D mid-channel velocity and outlet thermal boundary layer slices](assets/coldplate_3d_midplane_outlet.png)
+![A1 3D mid-channel velocity and outlet thermal boundary layer slices (outlet scaled non-isotropically)](assets/coldplate_3d_midplane_outlet.png)
 
-![100 vs 200 W/cm² thermal field comparison](assets/coldplate_100_vs_200_contours.png)
+![100 W/cm² · Re 890 vs 200 W/cm² · Re 442 thermal field comparison](assets/coldplate_100_vs_200_contours.png)
 
 ---
 
@@ -93,9 +91,7 @@ Built a 3D conjugate heat transfer (CHT) unit-cell model (copper base, water mic
 
 ### 3. FCBGA Package Thermal–Mechanical Warpage FEA (Literature Reproduction)
 
-> **Relation to Track 1**: Track 1 addresses the liquid-cooling heat sink side; this project addresses the **package heat-source side**—thermo-mechanical warpage, stress-free temperature calibration, and operational junction-temperature coupling.
-
-Reproduced bare-package ball-array warpage from Shih et al. (2023) using ANSYS APDL / Workbench (batch) and COMSOL Multiphysics (manual):
+Reproduced bare-package ball-array warpage from Shih et al. (2023) using ANSYS APDL / Workbench (batch) and COMSOL Multiphysics (manual), completing cross-solver verification, stress-free temperature calibration, and 50 W operational coupling:
 
 - **Cross-solver verification**: COMSOL matches APDL to **5 significant figures** on maximum bottom warpage and corner point $(19.3,\ 19.3,\ 0)$; APDL vs. Workbench differs by -0.07%.
 - **Calibration & sensitivity**: Calibrated effective stress-free temperature to $`T_{\text{eff}} = 81.0^\circ\text{C}`$ matching the $122\ \mu\text{m}$ shadow-moiré measurement (vs. COMSOL $286.9\ \mu\text{m}$ / APDL $286.7\ \mu\text{m}$ at nominal $150^\circ\text{C}$), with parametric sensitivity across substrate CTE (±10% $\Rightarrow 75.8\text{–}87.5^\circ\text{C}$).
@@ -107,25 +103,25 @@ Reproduced bare-package ball-array warpage from Shih et al. (2023) using ANSYS A
 
 ---
 
-### 4. Precision Equipment Cantilever Dynamics and Anti-Resonance Redesign (SpaceClaim + ANSYS Mechanical)
+### 4. Precision Equipment Cantilever Dynamics and Detuning Redesign (SpaceClaim + ANSYS Mechanical)
 
-> **Role**: Built for precision semiconductor/laser equipment structural reliability, closing the full multi-body CAE loop: bolted frictional contact statics $\to$ pre-stressed modal $\to$ harmonic sweep $\to$ V1/V2 anti-resonance redesign.
+Built a multi-body static-modal-harmonic-redesign loop for a precision equipment cantilever support, modeling bolted joint compliance and evaluating stiffening-based resonance detuning:
 
-- **Multi-Body Assembly & Boundary Conditions**: Parametric 9-body assembly built in SpaceClaim (Al 6061-T6 ribbed hollow box cantilever & payload block + structural steel mounting flange + 6×M12 bolts; total mass $27.12\ \mathrm{kg}$ for V1 vs. $30.00\ \mathrm{kg}$ for V2, $+10.6$%). Configured `Static Structural → Pre-Stressed Modal → Mode Superposition Harmonic Response` in ANSYS Workbench with bolt-flange frictional contact ($\mu = 0.15$), `6 × 25 kN` bolt pretension (`Load → Lock`), $2{,}500\ \mathrm{N}$ tip static load, and $10\text{–}800\ \mathrm{Hz}$ rotating-unbalance quadrature harmonic excitation ($`m_e r = 10^{-3}\ \mathrm{kg\cdot m}`$, damping $\zeta = 0.02$ vs. $0.05$).
-- **3-Grid Convergence & Analytical Checks (V1 Baseline)**: Across 15,854 / 37,234 / 83,791 quadratic tetrahedral (SOLID187) meshes, medium-to-fine shifts are $1.30$% for $`f_1`$ ($140.01 \to 138.21\ \mathrm{Hz}$), $1.06$% for $`f_2`$ ($190.87 \to 188.87\ \mathrm{Hz}$), $0.15$% for $`f_3`$ ($599.50 \to 598.58\ \mathrm{Hz}$), and $\le 0.28$% for harmonic peak $|U_z|$. Comparing analytical Rayleigh cantilever bounds ($182.5\text{–}193.3\ \mathrm{Hz}$, static deflection $0.322\ \mathrm{mm}$) against bolted multi-body FEM ($138.21\ \mathrm{Hz}$, $0.8469\ \mathrm{mm}$) quantifies bolted flange compliance; half-power (-3 dB) bandwidth extraction recovers $`\zeta_{\mathrm{est}} = 0.0206 / 0.0509`$ (vs. $0.02 / 0.05$ input, $2.50\times$ peak reduction).
-- **V1 → V2 Anti-Resonance Redesign (Fine Mesh)**: Thickening arm walls ($8 \to 11\ \mathrm{mm}$) and adding 2 internal bulkheads plus $175\ \mathrm{mm}$ tapered root gussets ($+10.6$% mass) raises $`f_1`$ to $166.52\ \mathrm{Hz}$ (**+20.5%**), $`f_2`$ to $235.95\ \mathrm{Hz}$ (**+24.9%**), and $`f_3`$ to $697.49\ \mathrm{Hz}$ (**+16.5%**), while cutting static tip deflection from $0.8469$ to $0.6011\ \mathrm{mm}$ (**-29.0%**). At V1's critical bending ($138.2\ \mathrm{Hz}$) and torsion ($598.6\ \mathrm{Hz}$) resonance frequencies, tip dynamic amplitude $|U_z|$ drops by **90.5%** ($4.869 \to 0.460\ \mathrm{mm}$) and **87.1%** ($10.408 \to 1.346\ \mathrm{mm}$), respectively.
+- **Multi-Body Assembly & Boundary Conditions**: Parametric 9-body assembly built in SpaceClaim (Al 6061-T6 ribbed hollow box cantilever & payload block + structural steel pedestal + 6×M12 bolts; total assembly mass $27.12\ \mathrm{kg}$ for V1 vs. $30.00\ \mathrm{kg}$ for V2, $+10.6$% total mass, $+25.4$% cantilever volume). Configured `Static Structural → Pre-Stressed Modal → Mode Superposition Harmonic Response` in ANSYS Workbench with frictional contact ($\mu = 0.15$) on flange–pedestal and under-head bolt interfaces, `Bonded` contact on threaded shanks and payload block, `6 × 25 kN` bolt pretension (`Load → Lock`), $2{,}500\ \mathrm{N}$ tip static load, and $10\text{–}800\ \mathrm{Hz}$ quadrature rotating-unbalance sweep (linear small-deformation scaling around $`m_e r = 10^{-3}\ \mathrm{kg\cdot m}`$, damping $\zeta = 0.02$ vs. $0.05$). Modal and harmonic stages linearize contact at the pre-loaded static state.
+- **Mesh Sensitivity & Analytical Checks (V1 Baseline)**: Across 15,854 / 37,234 / 83,791 quadratic tetrahedral (SOLID187) meshes, $`f_3`$ ($0.15$%) and harmonic peak $|U_z|$ ($\le 0.28$%) are converged, while medium-to-fine shifts are $1.30$% for $`f_1`$ ( $140.01 \to 138.21\ \mathrm{Hz}$ ) and $1.06$% for $`f_2`$ ( $190.87 \to 188.87\ \mathrm{Hz}$ ); static deformation ($13.5$%) and local beam stress ($13.3$%) remain sensitive to bolted contact discretization. Comparing Rayleigh cantilever estimates (effective length $0.565\text{–}0.587\ \mathrm{m}$: $182.5\text{–}193.3\ \mathrm{Hz}$, tip deflection $0.322\ \mathrm{mm}$) against bolted FEM ($138.21\ \mathrm{Hz}$, tip `Tip_Uz` $0.790\ \mathrm{mm}$, global max $0.8469\ \mathrm{mm}$) attributes the extra compliance to bolted flange flexibility and the distal inspection cutout. Half-power (-3 dB) extraction recovers $`\zeta_{\mathrm{est}} = 0.0206 / 0.0509`$ against $0.02 / 0.05$ inputs ($2.50\times$ peak ratio), confirming post-processing consistency.
+- **V1 → V2 Detuning Redesign (Fine Mesh)**: Thickening arm walls ($8 \to 11\ \mathrm{mm}$), increasing internal bulkheads ($1 \to 2$), enlarging triangular root gussets ($75 \to 175\ \mathrm{mm}$ long, $28 \to 50\ \mathrm{mm}$ tall, $8 \to 12\ \mathrm{mm}$ thick), and adding side gussets raises $`f_1`$ to $166.52\ \mathrm{Hz}$ (**+20.5%**), $`f_2`$ to $235.95\ \mathrm{Hz}$ (**+24.9%**), and $`f_3`$ to $697.49\ \mathrm{Hz}$ (**+16.5%**), while reducing static max total deformation from $0.8469$ to $0.6011\ \mathrm{mm}$ (**-29.0%**; tip `Tip_Uz` $0.790 \to 0.578\ \mathrm{mm}$, **-26.9%**). For operation near V1's critical frequencies ($138.2\ \mathrm{Hz}$ and $598.6\ \mathrm{Hz}$), detuning reduces tip dynamic $|U_z|$ by **90.5%** ($4.869 \to 0.460\ \mathrm{mm}$) and **87.1%** ($10.408 \to 1.346\ \mathrm{mm}$), while V2's own 1st and 3rd resonant peaks shift to $4.636\ \mathrm{mm}$ (-4.8%) and $9.489\ \mathrm{mm}$ (-8.8%). Sharp-corner stress concentration occurs at the V2 gusset-tip/flange junction (beam-region static peak $204.89 \to 226.97\ \mathrm{MPa}$ with refinement), defining filleting and local submodeling as the next design step.
 
-![2A-1 3D stress and modal contours](assets/equip_2a1_3d_panel.png)
+![2A-1 3D static stress (V1) and modal contours (Z denotes gravity and load axis)](assets/equip_2a1_3d_panel.png)
 
 ![2A-1 3-mesh convergence and V1 vs V2 modal shift](assets/equip_2a1_convergence_modal.png)
 
-![2A-1 V1 vs V2 harmonic FRF and resonance attenuation](assets/equip_2a1_frf_v1_vs_v2.png)
+![2A-1 V1 vs V2 harmonic FRF and detuning comparison](assets/equip_2a1_frf_v1_vs_v2.png)
 
 ---
 
 ### 5. Thermoelastic Topology Optimisation
 
-> **Role**: Companion 2D validation study for Thesis Ch. 8 (reproducing Ooms et al., 2023; independent of the FCBGA and cantilever geometries), targeting thermal-gradient-induced deformation via sequential thermal–elastic adjoint sensitivities.
+Companion 2D validation study for Thesis Ch. 8 (reproducing Ooms et al., 2023), deriving sequential thermal–elastic adjoint sensitivities to suppress thermal-gradient-induced deformation:
 
 - Same-design reproduction matches Ooms et al. (2023) displacements/compliance to $\sim 10^{-10}$ (analytic sensitivities verified to $\sim 10^{-8}$) under a compliance limit $\le 1.10\times$ mechanical baseline (1.05× in Case C2).
 - Reduces filtered squared-displacement objective by **28.3%** (**19.0%** after crisp thresholding; **15.3%** RMS displacement reduction), while switching the MMA dual subproblem to projected Newton cuts full 80×40 (60-step) wall-clock time by **~4.8–5.0×**.
