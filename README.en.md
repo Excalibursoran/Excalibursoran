@@ -62,9 +62,18 @@ flowchart LR
 - **Physics–ML Hybrid Surrogates** ([`ml/`](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md), [`src/r3/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/r3)): In-process MATLAB–PyTorch inference bridge, conditional U-Net in-loop surrogate, NS InitCNN, and cross-condition layout prediction (R3 across 95 conditions: 64 train / 16 test / 15 slice) cutting median solves on the 16 test cases from **$223$** (cold start) to **$52.5$** (64-design non-ML database) and **$44$** (8-fold CNN warm start, 0.078% median gap on 13/16 cases after repair).
 - **Full-Cost Break-Even Audit & 14-Test Suite** ([`src/loop/`](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/src/loop/README.md), [`src/tests/`](https://github.com/Excalibursoran/thermofluid-forced-to/tree/main/src/tests)): Quantifies break-even reuse count $`N^* = (C_{\text{data}} + C_{\text{train}}) / (\bar{C}_{\text{base}} - \bar{C}_{\text{ML}})`$. Shows why stale pressure-drop estimates induce MMA constraint-pricing failures inside the loop (0/48 in Experiment B, 0/12 vs. 12/12 full-order control in B′) and why R3 CNN breaks even against the non-ML database only after **$2{,}300\text{–}22{,}000$** queries.
 
-![Channel temperature and speed fields](assets/thermofluid_channels.png)
-
-![Layout prediction and break-even cost](assets/thermofluid_learning_cost.png)
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/thermofluid_channels.png" width="100%" alt="Channel temperature and speed fields" /><br/>
+      <sub>Channel temperature and speed fields</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/thermofluid_learning_cost.png" width="100%" alt="Layout prediction and break-even cost" /><br/>
+      <sub>Layout prediction and break-even cost</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -77,13 +86,28 @@ Built a 3D conjugate heat transfer (CHT) model in ANSYS Fluent 2024 R1 for the s
   - **Thermocouple Criteria & Trends**: Against a $\le 10$% per-sensor criterion, $Re = 226$ ($42.05\ \mathrm{K}$ water rise) passes on all 4 sensors (**2.40% RMS**, max point error 3.99%). At higher $Re$ and heat flux, pass counts are 2/4 at $Re = 890$ (9.78% RMS), 3/4 at `q200_Re442` (9.78% RMS), and 0/4 at `Re = 1454 / 864 / 1220` (14.0%–15.7% RMS across the three 0/4 cases; point deviations across all partially/non-passing cases range from +2.9% to +19.7%). At $Re = 890$, Fluent lies within $\le 1.6\ \mathrm{K}$ of Qu & Mudawar's own numerical curve (both above experiments). Candidate discrepancy sources include viscosity treatment (mean-temperature constant vs. local $\mu(T)$ ), simplified underside 1.6 mm air slots, and digitization/thermocouple uncertainty ($\approx \pm 0.5^\circ\mathrm{C}$ combined).
   - **Pressure Drop & Minor-Loss Scaling**: At comparable $Re$ ($864$ vs. $890$), $200\ \mathrm{W/cm^2}$ yields lower channel $\Delta p$ ($25.30\ \mathrm{kPa}$) than $100\ \mathrm{W/cm^2}$ ($33.35\ \mathrm{kPa}$) due to lower $\mu(T)$. Within each heat-flux series, the offset between Qu & Mudawar's numerical total $\Delta P$ and Fluent channel $\Delta p$ rises with $Re$ ($+1.25 / +4.03 / +11.37\ \mathrm{kPa}$ at $100\ \mathrm{W/cm^2}$; $+3.63 / +4.64 / +8.40\ \mathrm{kPa}$ at $200\ \mathrm{W/cm^2}$). For $Re \ge 864$, this offset corresponds to $1.0\text{–}1.2$ channel dynamic heads, consistent in order of magnitude with plenum contraction/expansion minor losses (Eqs. 18–22), whereas low $Re$ cases ($Re = 226,\ 890$) show channel $\Delta p$ exceeding measured total $\Delta P$, reflecting viscosity-model differences and low $\Delta P$ measurement uncertainty.
 
-![6-case cold-plate thermocouple validation](assets/coldplate_fig7_all6.png)
-
-![Channel pressure drop vs. Fig. 4b total pressure drop (a) and dynamic-head normalized loss ratio Keff (b)](assets/coldplate_fig4_dp_vs_re.png)
-
-![3D slices: mid-channel T/|V| development and outlet |V|/T boundary layers (outlet scaled non-isotropically)](assets/coldplate_3d_midplane_outlet.png)
-
-![100 W/cm² · Re 890 vs 200 W/cm² · Re 442 thermal field comparison](assets/coldplate_100_vs_200_contours.png)
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/coldplate_fig7_all6.png" width="100%" alt="6-case cold-plate thermocouple validation" /><br/>
+      <sub>6-case cold-plate thermocouple validation</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/coldplate_fig4_dp_vs_re.png" width="100%" alt="Channel pressure drop vs. Fig. 4b total pressure drop (a) and dynamic-head normalized loss ratio Keff (b)" /><br/>
+      <sub>Channel pressure drop vs. Fig. 4b total pressure drop (a) and dynamic-head normalized loss ratio Keff (b)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/coldplate_3d_midplane_outlet.png" width="100%" alt="3D slices: mid-channel T/|V| development and outlet |V|/T boundary layers (outlet scaled non-isotropically)" /><br/>
+      <sub>3D slices: mid-channel T/|V| development and outlet |V|/T boundary layers (outlet scaled non-isotropically)</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/coldplate_100_vs_200_contours.png" width="100%" alt="100 W/cm² · Re 890 vs 200 W/cm² · Re 442 thermal field comparison" /><br/>
+      <sub>100 W/cm² · Re 890 vs 200 W/cm² · Re 442 thermal field comparison</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -97,9 +121,18 @@ Reproduced bare-package ball-array warpage from Shih et al. (2023) using ANSYS A
 - **Calibration & sensitivity**: Calibrated effective stress-free temperature to $`T_{\text{eff}} = 81.0^\circ\text{C}`$ matching the $122\ \mu\text{m}$ shadow-moiré measurement (vs. COMSOL $286.9\ \mu\text{m}$ / APDL $286.7\ \mu\text{m}$ at nominal $150^\circ\text{C}$), with parametric sensitivity across substrate CTE (±10% $\Rightarrow 75.8\text{–}87.5^\circ\text{C}$).
 - **Operational thermal–mechanical state (COMSOL)**: Under $50\ \text{W}$ chip heat dissipation and equivalent top convection, junction temperature reaches $54.16^\circ\text{C}$ and array warpage drops to $68.49\ \mu\text{m}$ (**−43.9%** vs. $122.02\ \mu\text{m}$ at room temperature).
 
-![FCBGA warpage contours](assets/fcbga_warpage_contours.png)
-
-![FCBGA calibration and sensitivity](assets/fcbga_calibration.png)
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/fcbga_warpage_contours.png" width="100%" alt="FCBGA warpage contours" /><br/>
+      <sub>FCBGA warpage contours</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/fcbga_calibration.png" width="100%" alt="FCBGA calibration and sensitivity" /><br/>
+      <sub>FCBGA calibration and sensitivity</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -113,11 +146,24 @@ Built a multi-body static-modal-harmonic-redesign loop for a precision equipment
 - **Mesh Sensitivity & Analytical Checks (V1 Baseline)**: Across 15,854 / 37,234 / 83,791 quadratic tetrahedral (SOLID187) meshes, $`f_3`$ ($0.15$%) and harmonic peak $`|U_z|`$ ($\le 0.28$%) are converged, while medium-to-fine shifts are $1.30$% for $`f_1`$ ( $140.01 \to 138.21\ \mathrm{Hz}$ ) and $1.06$% for $`f_2`$ ( $190.87 \to 188.87\ \mathrm{Hz}$ ); static deformation ($13.5$%) and local beam stress ($13.3$%) remain sensitive to bolted contact discretization. Comparing Rayleigh cantilever point estimates (effective length $0.565\text{–}0.587\ \mathrm{m}$: $182.5\text{–}193.3\ \mathrm{Hz}$, tip deflection $0.322\ \mathrm{mm}$) against bolted FEM ($138.21\ \mathrm{Hz}$, tip `Tip_Uz` $0.790\ \mathrm{mm}$, global max $0.8469\ \mathrm{mm}$; cutout nominal stress $4.26\ \mathrm{MPa}$ vs. FEM peak $32.13\ \mathrm{MPa}$) attributes the extra compliance to bolted flange flexibility and the distal cutout. Half-power (-3 dB) extraction on normalized compliance ($`|U|/(m_e r \omega^2)`$, V1 medium mesh) recovers $`\zeta_{\mathrm{est}} = 0.0206 / 0.0509`$ against $0.02 / 0.05$ inputs ($2.50\times$ peak ratio), confirming post-processing consistency.
 - **V1 → V2 Detuning Redesign**: Thickening arm walls ($8 \to 11\ \mathrm{mm}$), increasing internal bulkheads ($1 \to 2$), enlarging triangular root gussets ($75 \to 175\ \mathrm{mm}$ long, $28 \to 50\ \mathrm{mm}$ tall, $8 \to 12\ \mathrm{mm}$ thick), and adding side gussets raises fine-mesh $`f_1`$ to $166.52\ \mathrm{Hz}$ (**+20.5%**), $`f_2`$ to $235.95\ \mathrm{Hz}$ (**+24.9%**), and $`f_3`$ to $697.49\ \mathrm{Hz}$ (**+16.5%**), while reducing fine-mesh static max total deformation from $0.8469$ to $0.6011\ \mathrm{mm}$ (**-29.0%**; tip `Tip_Uz` $0.790 \to 0.578\ \mathrm{mm}$, **-26.9%**; medium-mesh static reduction is $10.5$%). For operation near V1's critical frequencies ($138.2\ \mathrm{Hz}$ and $598.6\ \mathrm{Hz}$), detuning reduces tip dynamic $`|U_z|`$ by **90.5%** ($4.869 \to 0.460\ \mathrm{mm}$) and **87.1%** ($10.408 \to 1.346\ \mathrm{mm}$), while V2's own 1st and 3rd resonant peaks shift to $4.636\ \mathrm{mm}$ (-4.8%) and $9.489\ \mathrm{mm}$ (-8.8%). Contact-zone global stress diverges with refinement ($2.16\ \mathrm{GPa}$ singularity on V2 fine), and sharp-corner stress concentration occurs at the V2 gusset-tip/flange junction (beam-region static peak rises from V1's $32.13\ \mathrm{MPa}$ to V2's $204.89 \to 226.97\ \mathrm{MPa}$), defining filleting and local submodeling as the next design step.
 
-![V1/V2 Mode-1 shapes (a/b) and cantilever beam-region static equivalent stress (c/d) (Z denotes gravity/load axis; mode shapes are mass-normalized; c/d zoom on the arm outside bolt contact singularities)](assets/equip_2a1_3d_panel.png)
-
-![3-mesh convergence and V1 vs V2 modal shift](assets/equip_2a1_convergence_modal.png)
-
-![V1 vs V2 harmonic FRF and detuning comparison](assets/equip_2a1_frf_v1_vs_v2.png)
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/equip_2a1_convergence_modal.png" width="100%" alt="3-mesh convergence and V1 vs V2 modal shift" /><br/>
+      <sub>3-mesh convergence and V1 vs V2 modal shift</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/equip_2a1_frf_v1_vs_v2.png" width="100%" alt="V1 vs V2 harmonic FRF and detuning comparison" /><br/>
+      <sub>V1 vs V2 harmonic FRF and detuning comparison</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center" valign="top">
+      <img src="assets/equip_2a1_3d_panel.png" width="68%" alt="V1/V2 Mode-1 shapes (a/b) and cantilever beam-region static equivalent stress (c/d)" /><br/>
+      <sub>V1/V2 Mode-1 shapes (a/b) and cantilever beam-region static equivalent stress (c/d) (Z denotes gravity/load axis; mode shapes are mass-normalized; c/d zoom on the arm outside bolt contact singularities)</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -128,7 +174,10 @@ Companion 2D validation study for Thesis Ch. 8 (reproducing Ooms et al., 2023), 
 - Same-design reproduction matches Ooms et al. (2023) displacements/compliance to $\sim 10^{-10}$ (analytic sensitivities verified to $\sim 10^{-8}$) under a compliance limit $\le 1.10\times$ mechanical baseline (1.05× in Case C2).
 - Reduces filtered squared-displacement objective by **28.3%** (**19.0%** after crisp thresholding; **15.3%** RMS displacement reduction), while switching the MMA dual subproblem to projected Newton cuts full 80×40 (60-step) wall-clock time by **~4.8–5.0×**.
 
-![Thermoelastic topology design, thermal/displacement fields, and MMA convergence](assets/thermoelastic_topology_fields.png)
+<p align="center">
+  <img src="assets/thermoelastic_topology_fields.png" width="76%" alt="Thermoelastic topology design, thermal/displacement fields, and MMA convergence" /><br/>
+  <sub>Thermoelastic topology design, thermal/displacement fields, and MMA convergence</sub>
+</p>
 
 ---
 
