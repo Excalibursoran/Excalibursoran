@@ -11,9 +11,8 @@
 | 1 | [2D thermofluid topology optimisation & ML cost audit](#1-forced-convection-topology-optimisation-and-full-cost-ml-audit) | MATLAB FEM / discrete adjoint · PyTorch | Objective temperature rise −28.3% (Fluent check −28.50%); warm start cuts solves 223 → 44 |
 | 2 | [3D microchannel cold-plate CHT benchmark](#2-3d-microchannel-cold-plate-cht-benchmark) | ANSYS Fluent 2024 R1 | GCI ≤ 0.62%; 6-case literature benchmark, Re 226 RMS 2.40% |
 | 3 | [FCBGA warpage reproduction & cold-plate coupling](#3-fcbga-warpage-reproduction-and-cold-plate-coupling) | APDL · Workbench · COMSOL · Fluent → MAPDL | 5-sig-fig solver parity; T<sub>eff</sub> = 81.0 °C; warpage −36.3% at equal flow |
-| 4 | [Thermoelastic topology optimisation](#4-thermoelastic-topology-optimisation) | MATLAB sequential adjoint · MMA | Ooms (2023) matched to 10<sup>−10</sup>; thermal deformation −28.3% |
 
-Project 1's topology channel I1 is tested in 3D inside Project 3's cold-plate–package model; Projects 2 and 4 are modelled independently.
+Project 1's topology channel I1 is tested in 3D inside Project 3's cold-plate–package model; Project 2 is modelled independently.
 
 ---
 
@@ -73,17 +72,6 @@ Reproduces the Qu & Mudawar (2002) copper microchannel cell with 3D conjugate he
 ![Cold-plate–package model: 3D half model, channel designs and one-way coupling](assets/h3_model_schematic.png)
 
 ![Cold-plate coupling results: junction temperature, equal-pumping-power thermal resistance, operating warpage and bottom displacement at 0.3 L/min (open markers: water wall above 100 °C)](assets/h3_coupling_results.png)
-
----
-
-## 4. Thermoelastic Topology Optimisation
-
-Thesis Ch. 8 2D validation study (reproducing Ooms et al. 2023): sequential thermal–elastic adjoint sensitivities to suppress deformation from temperature gradients.
-
-- Displacements / compliance match the reference to about 10<sup>−10</sup>; compliance limited to 1.10× the mechanical baseline.
-- Squared-displacement objective down **28.3%** (19.0% after thresholding; RMS thermal displacement −15.3%); a projected-Newton MMA dual solver runs **4.8–5.0×** faster.
-
-![Thermoelastic topology design, thermal/displacement fields and MMA convergence](assets/thermoelastic_topology_fields.png)
 
 ---
 
