@@ -54,11 +54,15 @@ Reproduces the Qu & Mudawar (2002) copper microchannel cell with 3D conjugate he
 
 ## 3. FCBGA Warpage Reproduction and Cold-Plate Coupling
 
+![Cold-plate–package model: 3D half model, channel designs and one-way coupling](assets/h3_model_schematic.png)
+
 **Literature reproduction** (Shih et al. 2023, bare-package ball-array warpage):
 
 - **Cross-solver check**: COMSOL and APDL warpage agree to 5 significant figures; APDL vs. Workbench differs by −0.07%.
 - **Calibration**: Matching the measured 122 μm gives an effective stress-free temperature **T<sub>eff</sub> = 81.0 °C** (the nominal 150 °C predicts about 287 μm); ±10% substrate CTE maps to 75.8–87.5 °C.
 - **Operating state** (COMSOL, 50 W): junction 54.16 °C, warpage down to 68.49 μm (−43.9% vs. room temperature).
+
+![Stress-free temperature calibration (a), normalised warpage profiles (b) and parameter sensitivity (c)](assets/fcbga_calibration.png)
 
 **Cold-plate coupling** (ANSYS Fluent + MAPDL): Project 1's channel I1, smoothed, is placed in a copper cold plate and compared with a straight channel S1.
 
@@ -66,10 +70,6 @@ Reproduces the Qu & Mudawar (2002) copper microchannel cell with 3D conjugate he
 - **Same flow (0.3 L/min)**: I1 runs 5.6 K cooler, warpage magnitude falls **36.3%** (−22.6 vs. −35.5 μm), die maximum principal stress drops from 24.4 to 16.5 MPa.
 - **Equal pumping power**: I1 costs 2.0–3.2× the pressure drop; at equal pumping power the straight channel runs about **4.4 K** cooler (uniform inlet), as the pressure-drop penalty outweighs the topology channel's heat-transfer gain in a 3D copper plate.
 - **Scope**: Conclusions use cases at ≥ 0.3 L/min (at lower flow the water-side wall exceeds 100 °C). S1 / I1 comparisons use the uniform inlet; the inlet matters, since S1 runs 11.3 K hotter with a fully developed inlet. Against an earlier COMSOL model (S1, 0.3 L/min, fully developed inlet), junction temperature differs by 3.6 K and warpage by about 14%.
-
-![FCBGA warpage contours](assets/fcbga_warpage_contours.png)
-
-![Cold-plate–package model: 3D half model, channel designs and one-way coupling](assets/h3_model_schematic.png)
 
 ![Cold-plate coupling results: junction temperature, equal-pumping-power thermal resistance, operating warpage and bottom displacement at 0.3 L/min (open markers: water wall above 100 °C)](assets/h3_coupling_results.png)
 
