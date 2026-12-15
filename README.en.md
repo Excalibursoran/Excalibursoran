@@ -10,10 +10,11 @@
 ## Highlights & Portfolio Architecture
 
 - **Custom Solver & Physics–ML Audit**: Built a 2D thermofluid FEM and exact discrete adjoint solver in MATLAB (2D Fluent check: **-28.50%** objective temperature rise) with a full-cost break-even audit of PyTorch surrogates ([`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)).
-- **3D Cold-Plate CFD & Benchmarking**: Completed 3-grid convergence (**GCI ≤ 0.62%**), 6-case literature benchmarking, and 3D thermal/velocity slice diagnostics in ANSYS Fluent 2024 R1 for a copper microchannel cold plate.
+- **3D Cold-Plate CFD & Benchmarking**: Completed 3-grid convergence (**GCI ≤ 0.62%**), 6-case literature benchmarking, and 3D thermal/velocity slice diagnostics in ANSYS Fluent 2024 R1 for a copper microchannel cold plate, and ruled out viscosity modelling as the main source of deviation with a sensitivity study.
 - **Package Thermal–Mechanical FEA**: Reproduced FCBGA bare-package warpage across APDL, Workbench, and COMSOL (5-sig-fig agreement), calibrated effective stress-free temperature to **81.0 °C**, and analyzed 50 W operational coupling.
+- **Cold-Plate–Package Thermo-Fluid–Structural Chain**: Placed a smoothed version of Project 1's topology channel I1 in a copper cold plate and mapped Fluent 3D CHT temperatures one-way into MAPDL: operating warpage magnitude drops **36.3%** at 0.3 L/min, but at equal pumping power the straight channel runs about **4.4 K** cooler.
 
-This portfolio centers on **electronics thermal management, package thermal–mechanical reliability, and thermo-structural optimization**, organized into two independent engineering tracks:
+This portfolio centers on **electronics thermal management, package thermal–mechanical reliability, and thermo-structural optimization**, organized into two engineering tracks:
 
 <table>
   <tr>
@@ -28,17 +29,17 @@ This portfolio centers on **electronics thermal management, package thermal–me
       Repo: <a href="https://github.com/Excalibursoran/thermofluid-forced-to">thermofluid-forced-to</a> · <a href="https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/ml/README.md">ML Pipeline</a> · <a href="#1-forced-convection-topology-optimisation-and-full-cost-ml-audit">Details</a></p>
       <p><b>2. <a href="#2-3d-microchannel-cold-plate-cht-and-multi-case-benchmarking-ansys-fluent-2024-r1">3D Microchannel Cold-Plate CHT & Benchmarking</a></b><br/>
       <code>ANSYS Fluent 2024 R1</code> · <code>μ(T)</code> · <code>3-Grid GCI</code><br/>
-      GCI<sub>21</sub> ≤ 0.62% · 6 operating points · Re 226 RMS 2.40% · <a href="#2-3d-microchannel-cold-plate-cht-and-multi-case-benchmarking-ansys-fluent-2024-r1">Details</a></p>
-      <sub><i>Scope boundary: Projects 1 and 2 share the liquid-cooling domain but use independent models (Project 2 does not test Project 1 layouts).</i></sub>
+      GCI<sub>21</sub> ≤ 0.62% · 6 operating points · Re 226 RMS 2.40% · viscosity sensitivity · <a href="#2-3d-microchannel-cold-plate-cht-and-multi-case-benchmarking-ansys-fluent-2024-r1">Details</a></p>
+      <sub><i>Scope boundary: Project 2 is a standalone literature benchmark; Project 1's topology channel I1 is tested in 3D inside Project 3's cold-plate–package model.</i></sub>
     </td>
     <td valign="top">
       <p><b>3. <a href="#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction">FCBGA Package Thermal–Mechanical Warpage FEA</a></b><br/>
-      <code>ANSYS APDL/WB</code> · <code>COMSOL</code> · <code>50 W Operational Coupling</code><br/>
-      5-sig-fig solver parity · T<sub>eff</sub> = 81.0 °C · warpage -43.9% · <a href="#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction">Details</a></p>
+      <code>ANSYS APDL/WB</code> · <code>COMSOL</code> · <code>Fluent → MAPDL One-Way Coupling</code><br/>
+      5-sig-fig solver parity · T<sub>eff</sub> = 81.0 °C · I1 vs. straight channel warpage -36.3% · <a href="#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction">Details</a></p>
       <p><b>4. <a href="#4-thermoelastic-topology-optimisation">Thermoelastic Topology Optimisation (Thesis Ch. 8)</a></b><br/>
       <code>MATLAB Sequential Adjoint</code> · <code>Projected Newton MMA</code><br/>
       Ooms (2023) match to 10<sup>-10</sup> · D<sub>th</sub> <b>-28.3%</b> · MMA 4.8–5.0× faster · <a href="#4-thermoelastic-topology-optimisation">Details</a></p>
-      <sub><i>Scope boundary: Track 2 projects target distinct length scales and loading regimes with independent models.</i></sub>
+      <sub><i>Scope boundary: Project 3's cold-plate–package model links Track 1's I1 channel to this track's FCBGA package; Project 4 is modelled independently.</i></sub>
     </td>
   </tr>
 </table>
@@ -68,8 +69,10 @@ Built a 3D conjugate heat transfer (CHT) model in ANSYS Fluent 2024 R1 for the s
 
 - **3-Grid Convergence ($Re = 890,\ 100\ \mathrm{W/cm^2}$, $`r_{32}=1.311,\ r_{21}=1.297`$)**: Structured orthogonal Hex8 meshes (111,780 / 252,000 / 550,095 cells) show strictly **monotone convergence** (production 252k-mesh values: $`\Delta p_{\mathrm{ch}}`$ $= 33.35\ \mathrm{kPa}$, $`\Delta T_{\mathrm{out}}`$ $= 10.68\ \mathrm{K}$, heated-bottom peak rise $50.55\ \mathrm{K}$, and TC4 rise $42.14\ \mathrm{K}$), with Celik (2008) **$`\mathrm{GCI}_{21}`$ $\le 0.62$%** ($\Delta p$: 0.62%, heated-bottom peak rise: 0.44%, TC4 rise: 0.52%). Energy imbalance is $\le 0.000014$% across all 6 cases, with outlet temperature rise matching hand-calculated enthalpy balance within $0.015\ \mathrm{K}$.
 - **Multi-Case Benchmarking & Discrepancy Analysis** (digitized Fig. 4b & Fig. 7a/b):
-  - **Thermocouple Criteria & Trends**: Against a $\le 10$% per-sensor criterion, $Re = 226$ ($42.05\ \mathrm{K}$ water rise) passes on all 4 sensors (**2.40% RMS**, max point error 3.99%). At higher $Re$ and heat flux, pass counts are 2/4 at $Re = 890$ (9.78% RMS), 3/4 at `q200_Re442` (9.78% RMS), and 0/4 at `Re = 1454 / 864 / 1220` (14.0%–15.7% RMS across the three 0/4 cases; point deviations across all partially/non-passing cases range from +2.9% to +19.7%). At $Re = 890$, Fluent lies within $\le 1.6\ \mathrm{K}$ of Qu & Mudawar's own numerical curve (both above experiments). Candidate discrepancy sources include viscosity treatment (mean-temperature constant vs. local $\mu(T)$ ), simplified underside 1.6 mm air slots, and digitization/thermocouple uncertainty ($\approx \pm 0.5^\circ\mathrm{C}$ combined).
+  - **Thermocouple Criteria & Trends**: Against a $\le 10$% per-sensor criterion, $Re = 226$ ($42.05\ \mathrm{K}$ water rise) passes on all 4 sensors (**2.40% RMS**, max point error 3.99%). At higher $Re$ and heat flux, pass counts are 2/4 at $Re = 890$ (9.78% RMS), 3/4 at `q200_Re442` (9.78% RMS), and 0/4 at `Re = 1454 / 864 / 1220` (14.0%–15.7% RMS across the three 0/4 cases; point deviations across all partially/non-passing cases range from +2.9% to +19.7%). At $Re = 890$, Fluent lies within $\le 1.6\ \mathrm{K}$ of Qu & Mudawar's own numerical curve (both above experiments). The viscosity sensitivity study below rules out viscosity treatment as the main cause; remaining candidates are the simplified underside 1.6 mm air slots and digitization/thermocouple uncertainty ($\approx \pm 0.5^\circ\mathrm{C}$ combined).
   - **Pressure Drop & Minor-Loss Scaling**: At comparable $Re$ ($864$ vs. $890$), $200\ \mathrm{W/cm^2}$ yields lower channel $\Delta p$ ($25.30\ \mathrm{kPa}$) than $100\ \mathrm{W/cm^2}$ ($33.35\ \mathrm{kPa}$) due to lower $\mu(T)$. Within each heat-flux series, the offset between Qu & Mudawar's numerical total $\Delta P$ and Fluent channel $\Delta p$ rises with $Re$ ($+1.25 / +4.03 / +11.37\ \mathrm{kPa}$ at $100\ \mathrm{W/cm^2}$; $+3.63 / +4.64 / +8.40\ \mathrm{kPa}$ at $200\ \mathrm{W/cm^2}$). For $Re \ge 864$, this offset corresponds to $1.0\text{–}1.2$ channel dynamic heads, consistent in order of magnitude with plenum contraction/expansion minor losses (Eqs. 18–22), whereas low $Re$ cases ($Re = 226,\ 890$) show channel $\Delta p$ exceeding measured total $\Delta P$, reflecting viscosity-model differences and low $\Delta P$ measurement uncertainty.
+
+- **Viscosity sensitivity**: Following the paper's Assumption (5) (p. 6), $Re = 890 / 1454$ at $100\ \mathrm{W/cm^2}$ were re-run with two constant-viscosity bounds, bulk-mean $\mu_{\mathrm{mean}}$ and film $\mu_{\mathrm{film}}$. With $\mu_{\mathrm{mean}}$, TC1–TC4 rise by $0.86\text{–}1.41\ \mathrm{K}$, matching the $0.22\text{–}1.58\ \mathrm{K}$ offset between this model and the authors' numerical curve, and channel $\Delta p$ rises from $33.35$ to $40.90\ \mathrm{kPa}$ (isothermal fully developed theory: $41.68\ \mathrm{kPa}$). Both bounds move the sensors $0.31\text{–}1.41\ \mathrm{K}$ warmer than the local $\mu(T)$ solution, away from the experiment, so viscosity modelling is not the main cause of the shared $\approx 3\text{–}4\ \mathrm{K}$ over-prediction.
 
 ![6-case cold-plate thermocouple validation](assets/coldplate_fig7_all6.png)
 
@@ -78,6 +81,8 @@ Built a 3D conjugate heat transfer (CHT) model in ANSYS Fluent 2024 R1 for the s
 ![3D slices: mid-channel T/|V| development (a/b) and outlet |V|/T boundary layers (c/d) (non-isotropic coordinates; channel section 231×713 μm)](assets/coldplate_3d_midplane_outlet.png)
 
 ![100 W/cm² · Re 890 vs 200 W/cm² · Re 442 thermal field comparison](assets/coldplate_100_vs_200_contours.png)
+
+![Viscosity sensitivity: Re 890 thermocouple rise (a) and channel pressure drop under two viscosity bounds (b)](assets/coldplate_viscosity_closure.png)
 
 ---
 
@@ -94,6 +99,19 @@ Reproduced bare-package ball-array warpage from Shih et al. (2023) using ANSYS A
 ![FCBGA warpage contours](assets/fcbga_warpage_contours.png)
 
 ![FCBGA calibration and sensitivity](assets/fcbga_calibration.png)
+
+- **Cold-plate–package thermo-fluid–structural chain (ANSYS Fluent 2024 R1 + MAPDL)**: Project 1's 2D topology channel I1 was smoothed (area −0.09% vs. the stepped version), extruded into a 46.5 × 15.5 × 23.25 mm copper cold plate, and compared with a straight channel S1:
+  - **Model & convergence**: Half-symmetric FCBGA (25 W volumetric die source, 50 W full model) + 50 μm TIM + copper plate with SpaceClaim shared topology; steady laminar Fluent CHT, 30 °C inlet, 0.1–0.5 L/min whole plate. Across 13 cases, mass error ≤ 0.00042% and net energy imbalance ≤ 0.0082%; refining I1 to 678k cells shifts $T_j$ by +1.09 K and $\Delta p$ by +0.73%.
+  - **Temperature mapping & warpage**: Package node temperatures are interpolated per body on a tensor grid into MAPDL SOLID186 (stress-free at 81 °C, temperature-dependent properties, symmetry at y = 0); uniform 30 °C / 110.7 °C checks give +121.94 / −67.77 μm, matching the Workbench reference.
+  - **Same flow rate**: At 0.3 L/min, I1-smooth runs 5.6 K cooler than S1 (97.8 vs. 103.4 °C), operating warpage magnitude falls **36.3%** (−22.6 vs. −35.5 μm), and die maximum principal stress drops from 24.4 to 16.5 MPa; at 0.5 L/min the package mean temperature reaches about 81 °C and I1-smooth warpage is near zero (+2.95 μm).
+  - **Equal pumping power**: I1-smooth costs 2.0–3.2× the S1 pressure drop; at the I1-smooth 0.3 L/min pumping power (17 μW), S1 (log-interpolated in pumping power) runs about **4.4 K** cooler. In a high-conductivity 3D copper plate the 2D topology advantage is outweighed by its pressure-drop penalty.
+  - **Validity & limitations**: At 0.1–0.2 L/min the peak water-side wall temperature exceeds 100 °C, so the single-phase assumption fails and conclusions use ≥ 0.3 L/min only. Results are inlet-sensitive (S1 at 0.3 L/min: −59.1 μm with a fully developed inlet vs. −35.5 μm uniform), so S1/I1 comparisons all use the uniform inlet. Against an earlier COMSOL S1 model (0.3 L/min: 118.27 °C, −69.11 μm) the gap is 3.6 K / about 14%, short of a cross-solver validation.
+
+![Cold-plate–package model: half-model section, I1-smooth channel, top view and one-way coupling workflow](assets/h3_model_schematic.png)
+
+![Junction temperature, pressure drop, matched-pumping-power thermal resistance and water-wall temperature (S1 vs I1-smooth)](assets/h3_thermofluid_pareto.png)
+
+![Operating warpage, die principal stress and bottom displacement maps at 0.3 L/min](assets/h3_warpage_coupling.png)
 
 ---
 
