@@ -2,7 +2,7 @@
 
 > 悉尼大学 机械工程（计算力学）硕士（2026.12）｜中芯国际（SMIC 深圳，2022.08–2024.07）2 年半导体刻蚀设备工程经验  
 > 关注方向：**CAE 结构动力学与热–力耦合仿真 · 液冷与热管理 CFD · 半导体 / 精密设备研发与仿真**  
-> [English Version](README.en.md) · [流热旗舰仓库 `thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)（[中文导读](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/README.zh-CN.md)）· [设备动力学仓库 `equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics)
+> [English Version](README.en.md) · [流热旗舰仓库 `thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)（[中文导读](https://github.com/Excalibursoran/thermofluid-forced-to/blob/main/README.zh-CN.md)）
 
 ---
 
@@ -11,7 +11,7 @@
 - **流热耦合拓扑优化与 AI 成本审计**：在 MATLAB 中实现二维流热耦合有限元与精确离散伴随（2D Fluent 复核目标温升 **-28.50%**），并对 PyTorch 代理进行全成本盈亏平衡审计（[`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)）。
 - **三维液冷 CFD 与多工况对标**：使用 ANSYS Fluent 2024 R1 完成铜微通道冷板 3D 共轭传热三网格收敛（**GCI ≤ 0.62%**）、6 工况文献对标及三维流场/热场切片分析。
 - **封装热–力 FEA 交叉校核**：复现 FCBGA 裸封装翘曲实验，APDL / Workbench / COMSOL 交叉一致至 5 位有效数字，标定有效无应力温度至 **81.0 °C** 并完成 50 W 工作态耦合分析。
-- **设备悬臂结构动力学与抗共振改型**：在 SpaceClaim + ANSYS Mechanical 中建立 9 体螺栓法兰箱型悬臂装配，完成摩擦接触+预紧静力 $\to$ 预应力模态 $\to$ 伺服不平衡谐响应 $\to$ V2 加筋改型闭环，实现移频避振（ $`f_1`$ **+20.5%**；V1 共振频点处动位移 **-90.5% / -87.1%**，V2 自身一阶峰值 **-4.8%**；[`equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics)）。
+- **设备悬臂结构动力学与抗共振改型**：在 SpaceClaim + ANSYS Mechanical 中建立 9 体螺栓法兰箱型悬臂装配，完成摩擦接触+预紧静力 $\to$ 预应力模态 $\to$ 伺服不平衡谐响应 $\to$ V2 加筋改型闭环，实现移频避振（ $`f_1`$ **+20.5%**；V1 共振频点处动位移 **-90.5% / -87.1%**，V2 自身一阶峰值 **-4.8%**）。
 
 本作品集围绕**电子器件热管理、封装热–力可靠性与精密设备结构动力学**展开，分为两条各自独立的工程主线：
 
@@ -37,8 +37,7 @@
       多求解器 5 位有效数字一致 · T<sub>eff</sub> = 81.0 °C · 翘曲降 43.9% · <a href="#三-fcbga-封装热力翘曲有限元复现公开文献复现">详情</a></p>
       <p><b>四、<a href="#四-设备悬臂结构动力学与抗共振改型spaceclaim--ansys-mechanical">设备悬臂结构动力学与抗共振改型</a></b><br/>
       <code>SpaceClaim</code> · <code>ANSYS Mechanical</code> · <code>摩擦接触/模态/FRF</code><br/>
-      V1→V2 移频 f<sub>1</sub> <b>+20.5%</b> · V1 共振点动位移 -90.5%（V2 峰 -4.8%）<br/>
-      仓库：<a href="https://github.com/Excalibursoran/equip-cantilever-dynamics">equip-cantilever-dynamics</a> · <a href="#四-设备悬臂结构动力学与抗共振改型spaceclaim--ansys-mechanical">详情</a></p>
+      V1→V2 移频 f<sub>1</sub> <b>+20.5%</b> · V1 共振点动位移 -90.5%（V2 峰 -4.8%）· <a href="#四-设备悬臂结构动力学与抗共振改型spaceclaim--ansys-mechanical">详情</a></p>
       <p><b>五、<a href="#五-热结构耦合拓扑优化温度梯度下热致变形控制">热–结构耦合拓扑优化（二维方法验证）</a></b><br/>
       <code>MATLAB 顺序热–力伴随</code> · <code>投影牛顿 MMA</code><br/>
       复现 Ooms (2023) 至 10<sup>-10</sup> · D<sub>th</sub> <b>-28.3%</b> · MMA 提速 4.8–5.0× · <a href="#五-热结构耦合拓扑优化温度梯度下热致变形控制">详情</a></p>
@@ -114,8 +113,6 @@
 ---
 
 ### 四、 设备悬臂结构动力学与抗共振改型（SpaceClaim + ANSYS Mechanical）
-
-> **开源脚本与数据**：[`Excalibursoran/equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics)（含 SpaceClaim `.scdoc` 装配、Mechanical 批处理脚本、全工况 FRF CSV 与解析校核代码）。
 
 构建设备悬臂支撑结构的多体装配静力–接触–预应力模态–谐响应–改型闭环，量化螺栓连接柔性与加筋移频避振效果：
 

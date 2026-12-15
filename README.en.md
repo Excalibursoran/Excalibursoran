@@ -3,7 +3,7 @@
 > M.Eng in Mechanical Engineering (Computational Mechanics), The University of Sydney (Dec 2026)  
 > 2 Years Semiconductor Etch Equipment Engineer, SMIC Shenzhen (2022.08–2024.07)  
 > Focus Areas: **CAE Structural Dynamics & Thermo-Structural FEA · Liquid Cooling & Thermofluid CFD · Semiconductor / Precision Equipment R&D**  
-> [中文主页 (Chinese Overview)](README.md) · [Thermofluid Repo `thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to) · [Equipment Dynamics Repo `equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics)
+> [中文主页 (Chinese Overview)](README.md) · [Thermofluid Repo `thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)
 
 ---
 
@@ -12,7 +12,7 @@
 - **Custom Solver & Physics–ML Audit**: Built a 2D thermofluid FEM and exact discrete adjoint solver in MATLAB (2D Fluent check: **-28.50%** objective temperature rise) with a full-cost break-even audit of PyTorch surrogates ([`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)).
 - **3D Cold-Plate CFD & Benchmarking**: Completed 3-grid convergence (**GCI ≤ 0.62%**), 6-case literature benchmarking, and 3D thermal/velocity slice diagnostics in ANSYS Fluent 2024 R1 for a copper microchannel cold plate.
 - **Package Thermal–Mechanical FEA**: Reproduced FCBGA bare-package warpage across APDL, Workbench, and COMSOL (5-sig-fig agreement), calibrated effective stress-free temperature to **81.0 °C**, and analyzed 50 W operational coupling.
-- **Equipment Cantilever Dynamics & Anti-Resonance Redesign**: Built a parametric 9-body bolted box-cantilever assembly in SpaceClaim + ANSYS Mechanical (`Static → Pre-Stressed Modal → Harmonic FRF`), achieving **+20.5%** $`f_1`$ shift and **-90.5% / -87.1%** tip-amplitude reduction at V1's resonant frequencies via V2 stiffening (V2 1st-mode peak **-4.8%**; [`equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics)).
+- **Equipment Cantilever Dynamics & Anti-Resonance Redesign**: Built a parametric 9-body bolted box-cantilever assembly in SpaceClaim + ANSYS Mechanical (`Static → Pre-Stressed Modal → Harmonic FRF`), achieving **+20.5%** $`f_1`$ shift and **-90.5% / -87.1%** tip-amplitude reduction at V1's resonant frequencies via V2 stiffening (V2 1st-mode peak **-4.8%**).
 
 This portfolio centers on **electronics thermal management, package thermal–mechanical reliability, and precision equipment structural dynamics**, organized into two independent engineering tracks:
 
@@ -38,8 +38,7 @@ This portfolio centers on **electronics thermal management, package thermal–me
       5-sig-fig solver parity · T<sub>eff</sub> = 81.0 °C · warpage -43.9% · <a href="#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction">Details</a></p>
       <p><b>4. <a href="#4-equipment-cantilever-dynamics-and-anti-resonance-redesign-spaceclaim--ansys-mechanical">Equipment Cantilever Dynamics & Anti-Resonance Redesign</a></b><br/>
       <code>SpaceClaim</code> · <code>ANSYS Mechanical</code> · <code>Friction/Modal/FRF</code><br/>
-      V1→V2 f<sub>1</sub> shift <b>+20.5%</b> · -90.5% at V1 resonance (V2 peak -4.8%)<br/>
-      Repo: <a href="https://github.com/Excalibursoran/equip-cantilever-dynamics">equip-cantilever-dynamics</a> · <a href="#4-equipment-cantilever-dynamics-and-anti-resonance-redesign-spaceclaim--ansys-mechanical">Details</a></p>
+      V1→V2 f<sub>1</sub> shift <b>+20.5%</b> · -90.5% at V1 resonance (V2 peak -4.8%) · <a href="#4-equipment-cantilever-dynamics-and-anti-resonance-redesign-spaceclaim--ansys-mechanical">Details</a></p>
       <p><b>5. <a href="#5-thermoelastic-topology-optimisation">Thermoelastic Topology Optimisation (Thesis Ch. 8)</a></b><br/>
       <code>MATLAB Sequential Adjoint</code> · <code>Projected Newton MMA</code><br/>
       Ooms (2023) match to 10<sup>-10</sup> · D<sub>th</sub> <b>-28.3%</b> · MMA 4.8–5.0× faster · <a href="#5-thermoelastic-topology-optimisation">Details</a></p>
@@ -103,8 +102,6 @@ Reproduced bare-package ball-array warpage from Shih et al. (2023) using ANSYS A
 ---
 
 ### 4. Equipment Cantilever Dynamics and Anti-Resonance Redesign (SpaceClaim + ANSYS Mechanical)
-
-> **Open-Source Repo**: [`Excalibursoran/equip-cantilever-dynamics`](https://github.com/Excalibursoran/equip-cantilever-dynamics) (SpaceClaim `.scdoc` assemblies, Mechanical batch ACT scripts, FRF CSVs, and analytical verification code).
 
 Built a multi-body static-modal-harmonic redesign loop for an equipment cantilever support to model bolted joint compliance and quantify stiffening-based anti-resonance shifts:
 
