@@ -1,4 +1,4 @@
-# Yu Rong · Thermofluid CFD · Structural Dynamics & Packaging FEA · Physics–ML Portfolio
+# Yu Rong · Thermofluid CFD · Packaging FEA · Topology Optimisation · Physics–ML Portfolio
 
 > M.Eng in Mechanical Engineering (Computational Mechanics), The University of Sydney (Dec 2026)  
 > 2 Years Semiconductor Etch Equipment Engineer, SMIC Shenzhen (2022.08–2024.07)  
@@ -12,14 +12,13 @@
 - **Custom Solver & Physics–ML Audit**: Built a 2D thermofluid FEM and exact discrete adjoint solver in MATLAB (2D Fluent check: **-28.50%** objective temperature rise) with a full-cost break-even audit of PyTorch surrogates ([`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-forced-to)).
 - **3D Cold-Plate CFD & Benchmarking**: Completed 3-grid convergence (**GCI ≤ 0.62%**), 6-case literature benchmarking, and 3D thermal/velocity slice diagnostics in ANSYS Fluent 2024 R1 for a copper microchannel cold plate.
 - **Package Thermal–Mechanical FEA**: Reproduced FCBGA bare-package warpage across APDL, Workbench, and COMSOL (5-sig-fig agreement), calibrated effective stress-free temperature to **81.0 °C**, and analyzed 50 W operational coupling.
-- **Equipment Cantilever Dynamics & Anti-Resonance Redesign**: Built a parametric 9-body bolted box-cantilever assembly in SpaceClaim + ANSYS Mechanical (`Static → Pre-Stressed Modal → Harmonic FRF`), achieving **+20.5%** $`f_1`$ shift and **-90.5% / -87.1%** tip-amplitude reduction at V1's resonant frequencies via V2 stiffening (V2 1st-mode peak **-4.8%**).
 
-This portfolio centers on **electronics thermal management, package thermal–mechanical reliability, and precision equipment structural dynamics**, organized into two independent engineering tracks:
+This portfolio centers on **electronics thermal management, package thermal–mechanical reliability, and thermo-structural optimization**, organized into two independent engineering tracks:
 
 <table>
   <tr>
     <th width="50%" align="left">Track 1: Liquid Cooling Side (Flow · CHT · Physics–ML)</th>
-    <th width="50%" align="left">Track 2: Structural Dynamics & Packaging FEA (Modal · FRF · Warpage)</th>
+    <th width="50%" align="left">Track 2: Packaging FEA & Thermoelastic TO (Warpage · Thermal Deformation)</th>
   </tr>
   <tr>
     <td valign="top">
@@ -36,12 +35,9 @@ This portfolio centers on **electronics thermal management, package thermal–me
       <p><b>3. <a href="#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction">FCBGA Package Thermal–Mechanical Warpage FEA</a></b><br/>
       <code>ANSYS APDL/WB</code> · <code>COMSOL</code> · <code>50 W Operational Coupling</code><br/>
       5-sig-fig solver parity · T<sub>eff</sub> = 81.0 °C · warpage -43.9% · <a href="#3-fcbga-package-thermalmechanical-warpage-fea-literature-reproduction">Details</a></p>
-      <p><b>4. <a href="#4-equipment-cantilever-dynamics-and-anti-resonance-redesign-spaceclaim--ansys-mechanical">Equipment Cantilever Dynamics & Anti-Resonance Redesign</a></b><br/>
-      <code>SpaceClaim</code> · <code>ANSYS Mechanical</code> · <code>Friction/Modal/FRF</code><br/>
-      V1→V2 f<sub>1</sub> shift <b>+20.5%</b> · -90.5% at V1 resonance (V2 peak -4.8%) · <a href="#4-equipment-cantilever-dynamics-and-anti-resonance-redesign-spaceclaim--ansys-mechanical">Details</a></p>
-      <p><b>5. <a href="#5-thermoelastic-topology-optimisation">Thermoelastic Topology Optimisation (Thesis Ch. 8)</a></b><br/>
+      <p><b>4. <a href="#4-thermoelastic-topology-optimisation">Thermoelastic Topology Optimisation (Thesis Ch. 8)</a></b><br/>
       <code>MATLAB Sequential Adjoint</code> · <code>Projected Newton MMA</code><br/>
-      Ooms (2023) match to 10<sup>-10</sup> · D<sub>th</sub> <b>-28.3%</b> · MMA 4.8–5.0× faster · <a href="#5-thermoelastic-topology-optimisation">Details</a></p>
+      Ooms (2023) match to 10<sup>-10</sup> · D<sub>th</sub> <b>-28.3%</b> · MMA 4.8–5.0× faster · <a href="#4-thermoelastic-topology-optimisation">Details</a></p>
       <sub><i>Scope boundary: Track 2 projects target distinct length scales and loading regimes with independent models.</i></sub>
     </td>
   </tr>
@@ -85,7 +81,7 @@ Built a 3D conjugate heat transfer (CHT) model in ANSYS Fluent 2024 R1 for the s
 
 ---
 
-## Track 2: Structural Dynamics & Packaging FEA (Modal · FRF · Warpage)
+## Track 2: Packaging FEA & Thermoelastic TO (Warpage · Thermal Deformation)
 
 ### 3. FCBGA Package Thermal–Mechanical Warpage FEA (Literature Reproduction)
 
@@ -101,23 +97,7 @@ Reproduced bare-package ball-array warpage from Shih et al. (2023) using ANSYS A
 
 ---
 
-### 4. Equipment Cantilever Dynamics and Anti-Resonance Redesign (SpaceClaim + ANSYS Mechanical)
-
-Built a multi-body static-modal-harmonic redesign loop for an equipment cantilever support to model bolted joint compliance and quantify stiffening-based anti-resonance shifts:
-
-- **Multi-Body Assembly & Boundary Conditions**: Parametric 9-body assembly built in SpaceClaim (Al 6061-T6 ribbed hollow box cantilever & payload block + structural steel pedestal + 6×M12 bolts; total assembly mass $27.12\ \mathrm{kg}$ for V1 vs. $30.00\ \mathrm{kg}$ for V2, $+10.6$% total mass, $+25.4$% cantilever volume). Configured `Static Structural → Pre-Stressed Modal → Mode Superposition Harmonic Response` in ANSYS Workbench with frictional contact ($\mu = 0.15$) on flange–pedestal and under-head bolt interfaces, `Bonded` contact on threaded shanks and payload block, `6 × 25 kN` bolt pretension (`Load → Lock`), $2{,}500\ \mathrm{N}$ tip static load, and $10\text{–}800\ \mathrm{Hz}$ quadrature rotating-unbalance sweep (linear small-deformation scaling around $`m_e r = 10^{-3}\ \mathrm{kg\cdot m}`$, damping $\zeta = 0.02$ vs. $0.05$). Modal and harmonic stages linearize contact at the pre-loaded static state.
-- **Mesh Sensitivity & Analytical Checks (V1 Baseline)**: Across 15,854 / 37,234 / 83,791 quadratic tetrahedral (SOLID187) meshes, $`f_3`$ ($0.15$%) and harmonic peak $`|U_z|`$ ($\le 0.28$%) are converged, while medium-to-fine shifts are $1.30$% for $`f_1`$ ( $140.01 \to 138.21\ \mathrm{Hz}$ ) and $1.06$% for $`f_2`$ ( $190.87 \to 188.87\ \mathrm{Hz}$ ); static deformation ($13.5$%) and local beam stress ($13.3$%) remain sensitive to bolted contact discretization. Comparing Rayleigh cantilever point estimates (effective length $0.565\text{–}0.587\ \mathrm{m}$: $182.5\text{–}193.3\ \mathrm{Hz}$, tip deflection $0.322\ \mathrm{mm}$) against bolted FEM ($138.21\ \mathrm{Hz}$, tip `Tip_Uz` $0.790\ \mathrm{mm}$, global max $0.8469\ \mathrm{mm}$; cutout nominal stress $4.26\ \mathrm{MPa}$ vs. FEM peak $32.13\ \mathrm{MPa}$) attributes the extra compliance to bolted flange flexibility and the distal cutout. Half-power (-3 dB) extraction on normalized compliance ($`|U|/(m_e r \omega^2)`$, V1 medium mesh) recovers $`\zeta_{\mathrm{est}} = 0.0206 / 0.0509`$ against $0.02 / 0.05$ inputs ($2.50\times$ peak ratio), confirming post-processing consistency.
-- **V1 → V2 Detuning Redesign**: Thickening arm walls ($8 \to 11\ \mathrm{mm}$), increasing internal bulkheads ($1 \to 2$), enlarging triangular root gussets ($75 \to 175\ \mathrm{mm}$ long, $28 \to 50\ \mathrm{mm}$ tall, $8 \to 12\ \mathrm{mm}$ thick), and adding side gussets raises fine-mesh $`f_1`$ to $166.52\ \mathrm{Hz}$ (**+20.5%**), $`f_2`$ to $235.95\ \mathrm{Hz}$ (**+24.9%**), and $`f_3`$ to $697.49\ \mathrm{Hz}$ (**+16.5%**), while reducing fine-mesh static max total deformation from $0.8469$ to $0.6011\ \mathrm{mm}$ (**-29.0%**; tip `Tip_Uz` $0.790 \to 0.578\ \mathrm{mm}$, **-26.9%**; medium-mesh static reduction is $10.5$%). For operation near V1's critical frequencies ($138.2\ \mathrm{Hz}$ and $598.6\ \mathrm{Hz}$), detuning reduces tip dynamic $`|U_z|`$ by **90.5%** ($4.869 \to 0.460\ \mathrm{mm}$) and **87.1%** ($10.408 \to 1.346\ \mathrm{mm}$), while V2's own 1st and 3rd resonant peaks shift to $4.636\ \mathrm{mm}$ (-4.8%) and $9.489\ \mathrm{mm}$ (-8.8%). Contact-zone global stress diverges with refinement ($2.16\ \mathrm{GPa}$ singularity on V2 fine), and sharp-corner stress concentration occurs at the V2 gusset-tip/flange junction (beam-region static peak rises from V1's $32.13\ \mathrm{MPa}$ to V2's $204.89 \to 226.97\ \mathrm{MPa}$), defining filleting and local submodeling as the next design step.
-
-![V1/V2 Mode-1 shapes (a/b) and cantilever beam-region static equivalent stress (c/d) (Z denotes gravity/load axis; mode shapes are mass-normalized; c/d zoom on the arm outside bolt contact singularities)](assets/equip_2a1_3d_panel.png)
-
-![3-mesh convergence and V1 vs V2 modal shift](assets/equip_2a1_convergence_modal.png)
-
-![V1 vs V2 harmonic FRF and detuning comparison](assets/equip_2a1_frf_v1_vs_v2.png)
-
----
-
-### 5. Thermoelastic Topology Optimisation
+### 4. Thermoelastic Topology Optimisation
 
 Companion 2D validation study for Thesis Ch. 8 (reproducing Ooms et al., 2023), deriving sequential thermal–elastic adjoint sensitivities to suppress thermal-gradient-induced deformation:
 
