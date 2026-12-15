@@ -36,10 +36,12 @@ Repo: [`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-fo
 
 Reproduces the Qu & Mudawar (2002) copper microchannel cell with 3D conjugate heat transfer in ANSYS Fluent and local viscosity μ(T), over 6 cases (100 / 200 W/cm², Re 226–1454).
 
-- **Grid convergence**: Three Hex8 grids (112k / 252k / 550k) converge monotonically, GCI<sub>21</sub> ≤ **0.62%**; energy imbalance ≤ 0.000014%.
+![Cold-plate unit-cell model: streamwise section and unit-cell cross-section](assets/coldplate_model_schematic.png)
+
+- **Grid convergence** (Re 890, 100 W/cm²): Three Hex8 grids (112k / 252k / 550k) converge monotonically, GCI<sub>21</sub> ≤ **0.62%**; energy imbalance ≤ 0.000014%.
 - **Thermocouples**: At Re 226 all four sensors fall within ±10% (RMS **2.40%**); at higher flow RMS grows to 9.8%–15.7%. At Re 890 Fluent is within 1.6 K of the authors' numerical curve, and both sit above the experiment.
 - **Pressure drop**: The gap between the paper's total and the channel pressure drop grows with Re, reaching 1.0–1.2 dynamic heads at high Re, consistent with inlet/outlet minor losses.
-- **Viscosity sensitivity**: Two constant-viscosity bounds both raise sensor temperatures by 0.3–1.4 K, away from the experiment, ruling out viscosity modelling as the main cause of the over-prediction.
+- **Viscosity sensitivity** (100 W/cm², Re 890 / 1454): Both constant-viscosity bounds raise sensor temperatures by 0.3–1.4 K, further from the experiment, so viscosity modelling is not the main cause of the over-prediction.
 
 ![6-case thermocouple validation](assets/coldplate_fig7_all6.png)
 
@@ -61,14 +63,14 @@ Reproduces the Qu & Mudawar (2002) copper microchannel cell with 3D conjugate he
 
 **Cold-plate coupling** (ANSYS Fluent + MAPDL): Project 1's channel I1, smoothed, is placed in a copper cold plate and compared with a straight channel S1.
 
-- **Model**: Half-symmetric FCBGA (50 W) + 50 μm TIM + copper plate; steady laminar Fluent CHT with 30 °C inlet water; package temperatures mapped node by node into MAPDL SOLID186 for warpage. Energy imbalance ≤ 0.0082% over 13 cases; mesh refinement shifts junction temperature by 1.1 K.
+- **Model**: Half-symmetric FCBGA (50 W) + 50 μm TIM + copper plate; steady laminar Fluent CHT with 30 °C inlet water; package temperatures mapped node by node into MAPDL SOLID186 for warpage. Energy imbalance ≤ 0.0082% over 13 cases; mesh refinement shifts junction temperature by 1.1 K and warpage by about 5%.
 - **Same flow (0.3 L/min)**: I1 runs 5.6 K cooler, warpage magnitude falls **36.3%** (−22.6 vs. −35.5 μm), die maximum principal stress drops from 24.4 to 16.5 MPa.
-- **Equal pumping power**: I1 costs 2.0–3.2× the pressure drop; at equal pumping power the straight channel runs about **4.4 K** cooler, so the 2D topology gain is outweighed by its pressure-drop penalty in a 3D copper plate.
-- **Limitations**: Below 0.3 L/min the water-side wall exceeds 100 °C, so only ≥ 0.3 L/min results are used; results are inlet-sensitive; the gap to an earlier COMSOL model is 3.6 K / about 14%, short of a cross-solver validation.
+- **Equal pumping power**: I1 costs 2.0–3.2× the pressure drop; at equal pumping power the straight channel runs about **4.4 K** cooler (uniform inlet), as the pressure-drop penalty outweighs the topology channel's heat-transfer gain in a 3D copper plate.
+- **Scope**: Conclusions use cases at ≥ 0.3 L/min (at lower flow the water-side wall exceeds 100 °C). S1 / I1 comparisons use the uniform inlet; the inlet matters, since S1 runs 11.3 K hotter with a fully developed inlet. Against an earlier COMSOL model (S1, 0.3 L/min, fully developed inlet), junction temperature differs by 3.6 K and warpage by about 14%.
 
 ![FCBGA warpage contours](assets/fcbga_warpage_contours.png)
 
-![Cold-plate–package model schematic](assets/h3_model_schematic.png)
+![Cold-plate–package model: 3D half model, channel designs and one-way coupling](assets/h3_model_schematic.png)
 
 ![Junction temperature, pressure drop, equal-pumping-power thermal resistance and water-wall temperature](assets/h3_thermofluid_pareto.png)
 
