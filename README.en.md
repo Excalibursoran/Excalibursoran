@@ -72,9 +72,7 @@ Reproduces the Qu & Mudawar (2002) copper microchannel cell with 3D conjugate he
 
 ![Cold-plate–package model: 3D half model, channel designs and one-way coupling](assets/h3_model_schematic.png)
 
-![Junction temperature, pressure drop, equal-pumping-power thermal resistance and water-wall temperature](assets/h3_thermofluid_pareto.png)
-
-![Operating warpage, die principal stress and bottom displacement maps](assets/h3_warpage_coupling.png)
+![Cold-plate coupling results: junction temperature, equal-pumping-power thermal resistance, operating warpage and bottom displacement at 0.3 L/min (open markers: water wall above 100 °C)](assets/h3_coupling_results.png)
 
 ---
 

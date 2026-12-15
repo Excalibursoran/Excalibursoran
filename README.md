@@ -72,9 +72,7 @@
 
 ![冷板–封装耦合建模示意：三维半模型、流道对比与单向耦合](assets/h3_model_schematic.png)
 
-![结温、压降、等泵功热阻与水侧壁温](assets/h3_thermofluid_pareto.png)
-
-![工作态翘曲、芯片主应力与底面位移云图](assets/h3_warpage_coupling.png)
+![冷板耦合结果：结温、等泵功热阻、工作态翘曲与 0.3 L/min 底面位移云图（空心点：水侧壁温超过 100 °C）](assets/h3_coupling_results.png)
 
 ---
 
