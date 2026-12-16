@@ -9,7 +9,7 @@
 | # | 项目 | 工具 | 关键结果 |
 |---|---|---|---|
 | 1 | [二维流热耦合拓扑优化与 ML 成本审计](#一流热耦合拓扑优化与全成本评估) | MATLAB 有限元 / 离散伴随 · PyTorch | 目标温升 −28.3%（Fluent 复核 −28.50%）；热启动求解次数 223 → 44 |
-| 2 | [微通道冷板三维共轭传热对标](#二微通道冷板三维共轭传热对标) | ANSYS Fluent 2024 R1 | GCI ≤ 0.62%；6 工况文献对标，Re 226 RMS 2.40% |
+| 2 | [微通道冷板三维 CHT 对标、参数优化与瞬态](#二微通道冷板三维共轭传热对标与工程单元优化) | ANSYS Fluent 2024 R1 | A1：GCI ≤ 0.62%，Re 226 RMS 2.40%；A3/A4：RSM 复算误差 ≤ 1.24%、降热阻 12.93%，瞬态 τ<sub>63</sub> = 0.1428 s |
 | 3 | [FCBGA 封装翘曲复现与冷板耦合](#三fcbga-封装翘曲复现与冷板耦合) | APDL · Workbench · COMSOL · Fluent → MAPDL | 多求解器 5 位有效数字一致；T<sub>eff</sub> = 81.0 °C；同流量翘曲 −36.3% |
 
 项目 1 的拓扑流道 I1 在项目 3 的冷板–封装模型中做了三维检验；项目 2 独立建模。
@@ -31,7 +31,9 @@
 
 ---
 
-## 二、微通道冷板三维共轭传热对标
+## 二、微通道冷板三维共轭传热对标与工程单元优化
+
+**文献基准对标（Qu & Mudawar 2002，A1）**
 
 复现 Qu & Mudawar（2002）铜微通道冷板单元，ANSYS Fluent 三维共轭传热、局部黏度 μ(T)，覆盖 6 个工况（100 / 200 W/cm²，Re 226–1454）。
 
@@ -49,6 +51,18 @@
 ![中截面温度/速度发展与出口边界层切片（非等比例坐标）](assets/coldplate_3d_midplane_outlet.png)
 
 ![黏度敏感性：测点温升与通道压降](assets/coldplate_viscosity_closure.png)
+
+**工程单元参数优化与冻结流场瞬态（A3 / A4，独立于 A1 文献几何）**
+
+![A3/A4 工程简化微通道单元建模示意：纵剖面、周期对称横截面与关键参数](assets/coldplate_a3_a4_model_schematic.png)
+
+- **模型与网格收敛（A3_C0）**：构建 46.5 mm 单通道对称单元（15.5 mm 进/出口悬伸 + 15.5 mm 中央 50 W Si 芯片 + 0.05 mm TIM + 铜冷板，锁全板 0.5 L/min 流量、外边界绝热）；三套 Hex8（5.0 / 12.9 / 28.5 万）单调收敛，Celik GCI<sub>21</sub> = **2.06%**（Δp<sub>ch</sub>）/ **0.044%**（R<sub>th</sub>）。
+- **9 点 CCD 与物理标度 RSM**：在 w<sub>c</sub> ∈ [0.30, 1.00] mm、t<sub>f</sub> ∈ [0.20, 0.60] mm 扫参，全工况单相过冷裕度 ≥ **60.17 K**、能量不平衡 ≤ 10<sup>−5</sup>%。针对层流 Δp ∝ w<sub>c</sub><sup>−3</sup> 强曲率采用 (ln w<sub>c</sub>, t<sub>f</sub>) 二次 RSM（R² > 0.9997），样本外独立 Fluent 复算误差全面 ≤ 3%：VER1 (0.48, 0.20) 为 R<sub>th</sub> +0.44%、Δp −1.17%；VER2 (0.50, 0.25) 为 +0.61% / −1.24%；VER1 较中心点降热阻 **12.93%**（0.2094 → 0.1823 K/W，压降 567.71 Pa）。
+- **冻结流场功率阶跃瞬态（A4）**：由 VER1 稳态流场冻结 Flow、重设能量残差 10<sup>−11</sup> 并全四域 Patch 303.15 K，求解 0 → 5.0 s 二阶隐式阶跃；600 vs 1,200 步最大曲线差 **0.411%**（≤ 0.5%）、终值与稳态偏差 **0.0004%**（≤ 0.2%），特征时间 τ<sub>63</sub> = **0.1428 s**、t<sub>95</sub> = **0.7069 s**、t<sub>99</sub> = **1.2005 s**。
+
+![A3 响应面等值线、Pareto 前沿与样本外复算对比](assets/coldplate_a3_rsm_pareto.png)
+
+![A4 冻结流场 0–5 s 功率阶跃瞬态与时间步独立性验证](assets/coldplate_a4_transient.png)
 
 ---
 
@@ -77,6 +91,6 @@
 
 ## 技能
 
-- **仿真**：ANSYS（Fluent / Mechanical / APDL / Workbench / SpaceClaim）、COMSOL、MATLAB；CAD：SolidWorks / NX / AutoCAD
+- **仿真**：ANSYS（Fluent / Mechanical / APDL / Workbench / SpaceClaim｜3D CHT、RSM 参数优化、冻结流场瞬态）、COMSOL、MATLAB；CAD：SolidWorks / NX / AutoCAD
 - **编程**：Python（PyTorch、NumPy、SciPy、Matplotlib、Fluent / Workbench 批处理）、Git / Linux
 - **现场**：中芯国际刻蚀设备 2 年（Mattson / LAM / KLA 装机验收、Chiller 与冷却水路检修、真空 / RF / MFC 维护、SPC / DOE 根因分析）

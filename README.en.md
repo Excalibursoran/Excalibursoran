@@ -9,7 +9,7 @@
 | # | Project | Tools | Key results |
 |---|---|---|---|
 | 1 | [2D thermofluid topology optimisation & ML cost audit](#1-forced-convection-topology-optimisation-and-full-cost-ml-audit) | MATLAB FEM / discrete adjoint · PyTorch | Objective temperature rise −28.3% (Fluent check −28.50%); warm start cuts solves 223 → 44 |
-| 2 | [3D microchannel cold-plate CHT benchmark](#2-3d-microchannel-cold-plate-cht-benchmark) | ANSYS Fluent 2024 R1 | GCI ≤ 0.62%; 6-case literature benchmark, Re 226 RMS 2.40% |
+| 2 | [3D microchannel cold-plate CHT, RSM & transient](#2-3d-microchannel-cold-plate-cht-rsm--transient) | ANSYS Fluent 2024 R1 | A1: GCI ≤ 0.62%, Re 226 RMS 2.40%; A3/A4: RSM err ≤ 1.24%, R<sub>th</sub> −12.93%, τ<sub>63</sub> = 0.1428 s |
 | 3 | [FCBGA warpage reproduction & cold-plate coupling](#3-fcbga-warpage-reproduction-and-cold-plate-coupling) | APDL · Workbench · COMSOL · Fluent → MAPDL | 5-sig-fig solver parity; T<sub>eff</sub> = 81.0 °C; warpage −36.3% at equal flow |
 
 Project 1's topology channel I1 is tested in 3D inside Project 3's cold-plate–package model; Project 2 is modelled independently.
@@ -31,7 +31,9 @@ Repo: [`thermofluid-forced-to`](https://github.com/Excalibursoran/thermofluid-fo
 
 ---
 
-## 2. 3D Microchannel Cold-Plate CHT Benchmark
+## 2. 3D Microchannel Cold-Plate CHT, RSM & Transient
+
+**Literature benchmark (Qu & Mudawar 2002, A1)**
 
 Reproduces the Qu & Mudawar (2002) copper microchannel cell with 3D conjugate heat transfer in ANSYS Fluent and local viscosity μ(T), over 6 cases (100 / 200 W/cm², Re 226–1454).
 
@@ -49,6 +51,18 @@ Reproduces the Qu & Mudawar (2002) copper microchannel cell with 3D conjugate he
 ![Mid-channel temperature/velocity development and outlet boundary-layer slices (non-isotropic axes)](assets/coldplate_3d_midplane_outlet.png)
 
 ![Viscosity sensitivity: sensor rise and channel pressure drop](assets/coldplate_viscosity_closure.png)
+
+**Engineering unit-cell parametric RSM & frozen-flow transient (A3 / A4, independent of A1)**
+
+![A3/A4 engineering unit-cell model: streamwise section, periodic cross-section and parameters](assets/coldplate_a3_a4_model_schematic.png)
+
+- **Model & grid convergence (A3_C0)**: Built a 46.5 mm symmetric unit cell (15.5 mm inlet/outlet overhangs + 15.5 mm central 50 W Si die + 0.05 mm TIM + copper plate, locked 0.5 L/min full-plate flow, adiabatic outer walls); three Hex8 meshes (50k / 129k / 285k) converge monotonically with Celik GCI<sub>21</sub> = **2.06%** (Δp<sub>ch</sub>) and **0.044%** (R<sub>th</sub>).
+- **9-point CCD & physics-scaled RSM**: Across w<sub>c</sub> ∈ [0.30, 1.00] mm and t<sub>f</sub> ∈ [0.20, 0.60] mm, all points stay single-phase (subcooling ≥ **60.17 K**) with energy imbalance ≤ 10<sup>−5</sup>%. A quadratic RSM in (ln w<sub>c</sub>, t<sub>f</sub>) captures the laminar Δp ∝ w<sub>c</sub><sup>−3</sup> scaling (R² > 0.9997) and brings out-of-sample Fluent verification errors within ≤ 3%: VER1 (0.48, 0.20) at +0.44% R<sub>th</sub>, −1.17% Δp; VER2 (0.50, 0.25) at +0.61% / −1.24%. VER1 lowers R<sub>th</sub> by **12.93%** vs. A3_C0 (0.2094 → 0.1823 K/W, Δp = 567.71 Pa).
+- **Frozen-flow power-step transient (A4)**: Freezing Flow on VER1 (energy residual 10<sup>−11</sup>, all four zones patched to 303.15 K), the 0 → 5.0 s 2nd-order step response passes both gates: 600 vs. 1,200 steps max curve diff **0.411%** (≤ 0.5%) and asymptote diff vs. steady VER1 **0.0004%** (≤ 0.2%), giving τ<sub>63</sub> = **0.1428 s**, t<sub>95</sub> = **0.7069 s**, and t<sub>99</sub> = **1.2005 s**.
+
+![A3 RSM contours, Pareto front and out-of-sample Fluent checks](assets/coldplate_a3_rsm_pareto.png)
+
+![A4 frozen-flow 0–5 s power-step transient and time-step independence](assets/coldplate_a4_transient.png)
 
 ---
 
@@ -77,6 +91,6 @@ Reproduces the Qu & Mudawar (2002) copper microchannel cell with 3D conjugate he
 
 ## Skills
 
-- **Simulation**: ANSYS (Fluent / Mechanical / APDL / Workbench / SpaceClaim), COMSOL, MATLAB; CAD: SolidWorks / NX / AutoCAD
+- **Simulation**: ANSYS (Fluent / Mechanical / APDL / Workbench / SpaceClaim | 3D CHT, RSM optimisation, frozen-flow transient), COMSOL, MATLAB; CAD: SolidWorks / NX / AutoCAD
 - **Programming**: Python (PyTorch, NumPy, SciPy, Matplotlib, Fluent / Workbench batch automation), Git / Linux
 - **Field**: 2 years of etch equipment at SMIC (Mattson / LAM / KLA installation and acceptance, chiller and cooling-loop maintenance, vacuum / RF / MFC troubleshooting, SPC / DOE root-cause analysis)
